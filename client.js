@@ -7,15 +7,18 @@
 
     // ---- Semantic palette (the user's design tokens) -----------------------
     const LIGHT = {
-      page: '#F7F7F2',       // 椤甸潰鑳屾櫙
-      sidebar: '#F5F5F0',    // 渚ц竟鏍忚儗鏅?      card: '#FFFFFF',       // 鍐呭鍗＄墖
-      input: '#FFFFFF',      // 杈撳叆妗嗚儗鏅?      text: '#252525',       // 涓绘枃瀛?      textSub: '#737373',    // 娆＄骇鏂囧瓧
-      border: '#E5E5DF',     // 杈规
-      accent: '#397C68',     // 涓诲己璋冭壊
+      page: '#F7F7F2',       // 页面背景
+      sidebar: '#F5F5F0',    // 侧边栏背景
+      card: '#FFFFFF',       // 内容卡片
+      input: '#FFFFFF',      // 输入框背景
+      text: '#252525',       // 主文字
+      textSub: '#737373',    // 次级文字
+      border: '#E5E5DF',     // 边框
+      accent: '#397C68',     // 主强调色
       accentHover: '#2E6857',
-      btnText: '#FFFFFF',    // 鎸夐挳鏂囧瓧
-      selected: '#E5EEE8',   // 閫変腑鑳屾櫙
-      hover: '#ECEDE7',      // Hover 鑳屾櫙
+      btnText: '#FFFFFF',    // 按钮文字
+      selected: '#E5EEE8',   // 选中背景
+      hover: '#ECEDE7',      // Hover 背景
     };
     const DARK = {
       page: '#1E1E1E',
