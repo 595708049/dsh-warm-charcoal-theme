@@ -6,39 +6,45 @@ window.__ModuleLoader__.load({
     const PREFERENCE_FIELD = 'preference';
 
     // ---- Semantic palette --------------------------------------------------
-    // Light  = Soft Ivory   (柔和暖灰象牙白)
-    // Dark   = Deep Forest  (深空灰绿柔和薄荷)
-    // Every value below is one of the user's design tokens or a neighbour
-    // derived from it; no pure #FFFFFF and no pure #000000 is used anywhere.
+    // Light = Comfort Light (舒适亮色) — the requested HEX values, verbatim.
+    // Dark  = Deep Forest   (深林绿)   — untouched by this pass.
+    //
+    // Every light value below is either one of the supplied design tokens or a
+    // neighbour derived from it inside the same neutral grey-green family. The
+    // supplied HEX values are used exactly as given; contrast problems found in
+    // them are reported, not silently corrected.
     const LIGHT = {
-      page: '#F4F1E9',        // 页面背景
-      sidebar: '#EEECE4',     // 侧边栏
-      card: '#FAF8F3',        // 内容背景
-      cardAlt: '#F6F3EC',     // nested surface, one step below the card
-      input: '#FAF8F3',       // 输入框背景
-      code: '#EEECE4',        // 代码背景
-      text: '#343A35',        // 主文字
-      textSub: '#626B64',     // 次级文字
-      textDim: '#B3ADA0',     // placeholder / disabled
-      border: '#D9D5CA',      // 边框
-      accent: '#456B5A',      // 主色
-      accentHover: '#3A5C4D', // derived: accent one step darker
-      accent2: '#80512F',     // 辅助色 (also the light warning colour)
-      btnText: '#FAF8F3',     // text on a filled accent button
-      selected: '#E1E8DE',    // 选中背景
-      hover: '#EDEAE1',       // derived: hover wash, light enough to keep #626B64 at 4.59:1
-      success: '#47765B',
-      success2: '#5A8C6E',
-      successBg: '#E6EFE6',
-      error: '#A94442',
-      error2: '#C25E5B',
-      warn: '#80512F',
-      warn2: '#9A6A3F',
-      warnBg: '#F6EDE3',
-      done: '#5F5590',
-      scroll: '#CFCABE',
-      scrollHover: '#B3ADA0',
-      ghost: '#3F4741',
+      page: '#EDEEEB',        // --background      页面背景
+      sidebar: '#E5E7E2',     // --sidebar         左侧导航栏
+      card: '#F4F5F1',        // --surface         内容 / AI 回复区域
+      cardAlt: '#EFF1ED',     // derived: nested surface, one step below `surface`
+      input: '#F7F8F5',       // --surface-input   输入框
+      code: '#E7EAE5',        // --surface-code    代码块
+      text: '#343A36',        // --foreground      主文字
+      textSub: '#626B64',     // --text-secondary / --text-muted
+      textDim: '#626B64',     // --text-muted      占位符 / 弱化标记（与次级文字同值）
+      border: '#D3D8D1',      // --border
+      accent: '#4C6E59',      // --primary
+      accentHover: '#405E4C', // --primary-hover
+      accent2: '#7E5A2E',     // --warning, also the secondary accent
+      btnText: '#FFFFFF',     // --primary-foreground
+      selected: '#DCE5DC',    // --accent          选中状态
+      hover: '#E3E8E1',       // --hover
+      success: '#477653',     // --success
+      success2: '#3F6B4B',    // derived: success one step stronger
+      successBg: '#E9F0EA',   // derived: success tint, light enough to carry #477653 at 4.55:1
+      error: '#A34843',       // --error
+      error2: '#8F3D39',      // derived: error one step stronger
+      errorBg: '#F6E7E5',     // derived: error tint
+      warn: '#7E5A2E',        // --warning
+      warn2: '#6B4B25',       // derived: warning one step stronger
+      warnBg: '#F1EAE1',      // derived: warning tint
+      info: '#416F85',        // --info
+      infoBg: '#E6EDF1',      // derived: info tint
+      done: '#5C5580',        // derived: neutral violet for completed state
+      scroll: '#C3CAC3',      // derived: scrollbar thumb
+      scrollHover: '#A9B2AA', // derived: scrollbar thumb, hovered
+      ghost: '#343A36',       // toast / tooltip background
     };
     const DARK = {
       page: '#202824',
@@ -84,13 +90,13 @@ window.__ModuleLoader__.load({
       '--dsw-alias-bg-module-platform': p(LIGHT.input, DARK.input),
       '--dsw-alias-bg-multi-select': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-bg-document-preview': p(LIGHT.sidebar, DARK.page),
-      '--dsw-alias-bg-document-selection': p('rgba(69,107,90,0.28)', 'rgba(141,185,160,0.26)'),
-      '--dsw-alias-bg-skeleton': p('rgba(52,58,53,0.06)', 'rgba(226,232,223,0.08)'),
-      '--dsw-alias-bg-mask-1': p('rgba(32,40,36,0.22)', 'rgba(0,0,0,0.48)'),
-      '--dsw-alias-bg-mask-2': p('rgba(32,40,36,0.11)', 'rgba(0,0,0,0.20)'),
-      '--dsw-alias-bg-mask-3': p('rgba(32,40,36,0.46)', 'rgba(0,0,0,0.48)'),
-      '--dsw-alias-bg-mask-photo': p('rgba(32,40,36,0.86)', 'rgba(0,0,0,0.88)'),
-      '--dsw-alias-bg-mask-drop': p('rgba(250,248,243,0.72)', 'rgba(40,51,45,0.72)'),
+      '--dsw-alias-bg-document-selection': p('rgba(76,110,89,0.30)', 'rgba(141,185,160,0.26)'),
+      '--dsw-alias-bg-skeleton': p('rgba(52,58,54,0.06)', 'rgba(226,232,223,0.08)'),
+      '--dsw-alias-bg-mask-1': p('rgba(40,45,41,0.22)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-2': p('rgba(40,45,41,0.11)', 'rgba(0,0,0,0.20)'),
+      '--dsw-alias-bg-mask-3': p('rgba(40,45,41,0.46)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-photo': p('rgba(40,45,41,0.86)', 'rgba(0,0,0,0.88)'),
+      '--dsw-alias-bg-mask-drop': p('rgba(244,245,241,0.72)', 'rgba(40,51,45,0.72)'),
 
       // Borders
       '--dsw-alias-border-l1': p(LIGHT.border, DARK.border),
@@ -98,8 +104,8 @@ window.__ModuleLoader__.load({
       '--dsw-alias-border-l2-darkmode-thin': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l3': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l4': p(LIGHT.border, DARK.border),
-      '--dsw-alias-border-inverted': p('rgba(250,248,243,0.00)', 'rgba(226,232,223,0.06)'),
-      '--dsw-alias-border-inverted2': p('rgba(250,248,243,0.00)', 'rgba(226,232,223,0.08)'),
+      '--dsw-alias-border-inverted': p('rgba(244,245,241,0.00)', 'rgba(226,232,223,0.06)'),
+      '--dsw-alias-border-inverted2': p('rgba(244,245,241,0.00)', 'rgba(226,232,223,0.08)'),
 
       // Brand / accent
       '--dsw-alias-brand-primary': p(LIGHT.accent, DARK.accent),
@@ -121,7 +127,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-label-document-preview': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-deep-diving': p(LIGHT.accent, DARK.accent),
       '--dsw-alias-label-deep-diving-shimmer': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-label-shimmer': p('rgba(52,58,53,0.28)', 'rgba(226,232,223,0.44)'),
+      '--dsw-alias-label-shimmer': p('rgba(52,58,54,0.28)', 'rgba(226,232,223,0.44)'),
       '--dsw-alias-menu-icon': p(LIGHT.textSub, DARK.textSub),
 
       // Interactive states
@@ -129,7 +135,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-interactive-bg-hover-solid': p(LIGHT.hover, DARK.hover),
       '--dsw-alias-interactive-bg-hover-accent': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-interactive-bg-active': p(LIGHT.selected, DARK.selected),
-      '--dsw-alias-interactive-bg-hover-danger': p('rgba(169,68,66,0.06)', 'rgba(224,140,133,0.15)'),
+      '--dsw-alias-interactive-bg-hover-danger': p('rgba(163,72,67,0.07)', 'rgba(224,140,133,0.15)'),
 
       // Buttons
       '--dsw-alias-button-primary-fill': p(LIGHT.accent, DARK.accent),
@@ -144,27 +150,27 @@ window.__ModuleLoader__.load({
       '--dsw-alias-button-ghost-active-fill': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-button-ghost-active-hover': p(LIGHT.hover, DARK.hover),
       '--dsw-alias-button-ghost-active-border': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-button-tool-bar-fill': p('rgba(52,58,53,0.48)', 'rgba(226,232,223,0.20)'),
-      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(52,58,53,0.34)', 'rgba(226,232,223,0.16)'),
-      '--dsw-alias-button-tool-bar-hover': p('rgba(52,58,53,0.60)', 'rgba(226,232,223,0.26)'),
+      '--dsw-alias-button-tool-bar-fill': p('rgba(52,58,54,0.48)', 'rgba(226,232,223,0.20)'),
+      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(52,58,54,0.34)', 'rgba(226,232,223,0.16)'),
+      '--dsw-alias-button-tool-bar-hover': p('rgba(52,58,54,0.60)', 'rgba(226,232,223,0.26)'),
 
       // Illustration
       '--dsw-alias-illustration-background': p(LIGHT.sidebar, DARK.input),
       '--dsw-alias-illustration-surface': p(LIGHT.hover, DARK.card),
-      '--dsw-alias-illustration-backing': p('#D9D5CA', '#3A473E'),
-      '--dsw-alias-illustration-detail': p('#C7C1B4', '#4C5B51'),
+      '--dsw-alias-illustration-backing': p('#D3D8D1', '#3A473E'),
+      '--dsw-alias-illustration-detail': p('#C3CAC3', '#4C5B51'),
       '--dsw-alias-illustration-inset': p(LIGHT.hover, DARK.card),
       '--dsw-alias-illustration-shadow': p(LIGHT.hover, DARK.card),
 
       // Markdown / code
       '--dsw-alias-markdown-citation': p(LIGHT.selected, DARK.input),
       '--dsw-alias-markdown-code-block': p(LIGHT.code, DARK.code),
-      '--dsw-alias-markdown-code-block-banner': p(LIGHT.sidebar, DARK.input),
+      '--dsw-alias-markdown-code-block-banner': p(LIGHT.code, DARK.input),
       '--dsw-alias-markdown-code-segment-selected': p(LIGHT.card, DARK.card),
-      '--dsw-alias-markdown-code-segment-unselected': p(LIGHT.hover, DARK.page),
+      '--dsw-alias-markdown-code-segment-unselected': p(LIGHT.page, DARK.page),
       '--dsw-alias-markdown-inline-code': p(LIGHT.code, DARK.input),
       '--dsw-alias-markdown-placeholder': p(LIGHT.textDim, DARK.textDim),
-      '--dsw-alias-markdown-tag': p(LIGHT.hover, DARK.input),
+      '--dsw-alias-markdown-tag': p(LIGHT.selected, DARK.input),
 
       // Scrollbar
       '--dsw-alias-scrollbar-bg-l1': p(LIGHT.scroll, DARK.scroll),
@@ -188,13 +194,13 @@ window.__ModuleLoader__.load({
       '--dsw-alias-state-done-primary': p(LIGHT.done, DARK.done),
 
       // Code / file diff
-      '--dsw-alias-code-diff-added': p('rgba(71,118,91,0.10)', 'rgba(141,185,160,0.14)'),
-      '--dsw-alias-code-diff-deleted': p('rgba(169,68,66,0.08)', 'rgba(224,140,133,0.12)'),
-      '--dsw-alias-file-diff-added-bg': p('#E8EFE6', '#283A2F'),
-      '--dsw-alias-file-diff-added-gutter': p('#EFF4EE', '#1F2C24'),
+      '--dsw-alias-code-diff-added': p('rgba(71,118,83,0.10)', 'rgba(141,185,160,0.14)'),
+      '--dsw-alias-code-diff-deleted': p('rgba(163,72,67,0.08)', 'rgba(224,140,133,0.12)'),
+      '--dsw-alias-file-diff-added-bg': p(LIGHT.successBg, '#283A2F'),
+      '--dsw-alias-file-diff-added-gutter': p('#EDF3EE', '#1F2C24'),
       '--dsw-alias-file-diff-added-marker': p(LIGHT.success, DARK.success),
-      '--dsw-alias-file-diff-deleted-bg': p('#F6E4E2', '#3A2A28'),
-      '--dsw-alias-file-diff-deleted-gutter': p('#FAEDEB', '#2A1E1D'),
+      '--dsw-alias-file-diff-deleted-bg': p(LIGHT.errorBg, '#3A2A28'),
+      '--dsw-alias-file-diff-deleted-gutter': p('#F9EFEE', '#2A1E1D'),
       '--dsw-alias-file-diff-deleted-marker': p(LIGHT.error, DARK.error),
 
       // Switch / toast / tooltip
@@ -202,7 +208,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-toast-bg': p(LIGHT.ghost, DARK.ghost),
       '--dsw-alias-toast-label': p(LIGHT.card, DARK.text),
       '--dsw-alias-tooltip-bg': p(LIGHT.ghost, DARK.ghost),
-      '--dsw-alias-tooltip-key-bg': p('#55605A', '#55655A'),
+      '--dsw-alias-tooltip-key-bg': p('#4A544D', '#55655A'),
 
       // Turn trigger
       '--dsw-alias-turn-trigger-bg': p(LIGHT.code, DARK.input),
@@ -214,13 +220,13 @@ window.__ModuleLoader__.load({
       '--dsw-specific-sidebar-nav-item-active-accent': p(LIGHT.accent, DARK.accent),
       '--dsw-specific-input-major': p(LIGHT.input, DARK.input),
       '--dsw-specific-login-input': p(LIGHT.input, DARK.input),
-      '--dsw-specific-bubble': p(LIGHT.sidebar, DARK.input),
+      '--dsw-specific-bubble': p(LIGHT.cardAlt, DARK.input),
       '--dsw-specific-bubble-highlight': p(LIGHT.selected, DARK.selected),
-      '--dsw-specific-selector': p(LIGHT.hover, DARK.card),
-      '--dsw-specific-tip': p(LIGHT.hover, DARK.card),
-      '--dsw-specific-menu': p('rgba(250,248,243,0.76)', 'rgba(40,51,45,0.70)'),
-      '--dsw-menu-surface-fill': p('rgba(250,248,243,0.76)', 'rgba(40,51,45,0.70)'),
-      '--dsw-alias-menu-group-header-fill': p('rgba(244,241,233,0.94)', 'rgba(40,51,45,0.94)'),
+      '--dsw-specific-selector': p(LIGHT.sidebar, DARK.card),
+      '--dsw-specific-tip': p(LIGHT.cardAlt, DARK.card),
+      '--dsw-specific-menu': p('rgba(244,245,241,0.78)', 'rgba(40,51,45,0.70)'),
+      '--dsw-menu-surface-fill': p('rgba(244,245,241,0.78)', 'rgba(40,51,45,0.70)'),
+      '--dsw-alias-menu-group-header-fill': p('rgba(237,238,235,0.94)', 'rgba(40,51,45,0.94)'),
 
       // Settings cards
       '--dsw-alias-settings-card-fill': p(LIGHT.card, DARK.card),
@@ -228,25 +234,25 @@ window.__ModuleLoader__.load({
 
       // Onboarding
       '--dsw-alias-onboarding-accent': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-onboarding-card-fill': p('rgba(250,248,243,0.82)', 'rgba(40,51,45,0.82)'),
+      '--dsw-alias-onboarding-card-fill': p('rgba(244,245,241,0.84)', 'rgba(40,51,45,0.82)'),
       '--dsw-alias-onboarding-secondary-fill': p(LIGHT.card, '#4C5B51'),
       '--dsw-alias-onboarding-checkbox-border': p(LIGHT.border, DARK.border),
 
       // Elevation / shadows
       '--dsw-elevation-stroke-color': p(LIGHT.border, DARK.border),
-      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(32,40,36,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(32,40,36,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
-      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(32,40,36,0.04), 0 2px 8px 0 rgba(32,40,36,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(32,40,36,0.20), 0 12px 32px 0 rgba(32,40,36,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
+      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(40,45,41,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(40,45,41,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
+      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(40,45,41,0.04), 0 2px 8px 0 rgba(40,45,41,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(40,45,41,0.20), 0 12px 32px 0 rgba(40,45,41,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
     };
 
     // ---- Static brand families -> the theme accent --------------------------
     // Components that read the static ramps directly (Appearance row icon,
     // document selection, onboarding, agent presets) must follow the accent.
     const greenLight = {
-      50: '#E1E8DE', 100: '#D7E1D8', 200: '#C2D1C4', 300: '#A2B9A8',
-      400: '#729980', 450: '#587F6A', 500: '#456B5A', 600: '#3A5C4D',
-      700: '#2F4B3F', 800: '#263C33', 900: '#1E3029',
+      50: '#DCE5DC', 100: '#D2DFD3', 200: '#BCCFBF', 300: '#9AB6A0',
+      400: '#6E9579', 450: '#5A8568', 500: '#4C6E59', 600: '#405E4C',
+      700: '#355043', 800: '#2B4137', 900: '#22342B',
     };
     const greenDark = {
       50: '#3B5145', 100: '#35483E', 200: '#31433A', 300: '#2D3E36',
@@ -267,15 +273,15 @@ window.__ModuleLoader__.load({
       brandStatic[`--dsw-static-blue-${blue}`] = p(greenLight[green], greenDark[green]);
     }
 
-    // ---- Warm neutral ramps -------------------------------------------------
+    // ---- Neutral ramps ------------------------------------------------------
     // Several components read the STATIC neutral tokens directly (Plan /
     // Deliverables / Schedule cards, the sidebar hero, the selected border of
     // agent presets). Re-tint the whole ramp so no cool grey survives.
     const neutralLight = {
-      '00': '#FAF8F3', '50': '#FAF8F3', '100': '#F4F1E9', '150': '#EEECE4',
-      '200': '#E7E3D8', '250': '#D9D5CA', '300': '#CFCABE', '400': '#A9A398',
-      '500': '#626B64', '550': '#565F58', '600': '#4A524B', '700': '#3F4741',
-      '800': '#343A35', '850': '#2B302C', '900': '#202824', '1000': '#1B231F',
+      '00': '#F7F8F5', '50': '#F7F8F5', '100': '#F4F5F1', '150': '#EDEEEB',
+      '200': '#E5E7E2', '250': '#D3D8D1', '300': '#C3CAC3', '400': '#96A09A',
+      '500': '#626B64', '550': '#5B645D', '600': '#4E5751', '700': '#434B46',
+      '800': '#343A36', '850': '#2C322E', '900': '#252A27', '1000': '#1F2321',
     };
     const neutralDark = {
       '00': '#303D35', '50': '#28332D', '100': '#303D35', '150': '#3A473E',
@@ -284,12 +290,12 @@ window.__ModuleLoader__.load({
       '800': '#3A473E', '850': '#28332D', '900': '#202824', '1000': '#1B231F',
     };
     const bluishLight = {
-      '00': '#FAF8F3', '50': '#FAF8F3', '55': '#F4F1E9', '60': '#F4F1E9',
-      '75': '#EEECE4', '90': '#EEECE4', '100': '#F4F1E9', '150': '#EEECE4',
-      '200': '#E7E3D8', '300': '#D9D5CA', '310': '#D9D5CA', '400': '#A9A398',
-      '500': '#626B64', '600': '#4A524B', '700': '#3F4741', '750': '#343A35',
-      '800': '#2B302C', '850': '#202824', '875': '#202824', '900': '#1B231F',
-      '950': '#1B231F', '1000': '#141A16',
+      '00': '#F7F8F5', '50': '#F7F8F5', '55': '#EDEEEB', '60': '#EDEEEB',
+      '75': '#E7EAE5', '90': '#E5E7E2', '100': '#EDEEEB', '150': '#E5E7E2',
+      '200': '#D3D8D1', '300': '#C3CAC3', '310': '#C3CAC3', '400': '#96A09A',
+      '500': '#626B64', '600': '#4E5751', '700': '#434B46', '750': '#343A36',
+      '800': '#2C322E', '850': '#252A27', '875': '#252A27', '900': '#1F2321',
+      '950': '#1F2321', '1000': '#191D1B',
     };
     const bluishDark = {
       '00': '#303D35', '50': '#28332D', '55': '#202824', '60': '#202824',
@@ -314,6 +320,16 @@ window.__ModuleLoader__.load({
     // of restating the --shiki-token-* variables. The dark block is scoped to
     // body[data-ds-dark-theme], which the web app only sets in dark mode, so the
     // colours follow the active theme without any JavaScript.
+    //
+    // Light mapping of the supplied syntax palette:
+    //   keyword #795C8A -> --shiki-token-keyword
+    //   string  #3F633F -> --shiki-token-string
+    //   number  #7C5A28 -> --shiki-token-constant / --shiki-token-parameter
+    //   function#416F85 -> --shiki-token-function
+    //   comment #58635B -> --shiki-token-comment
+    //   variable#343A36 -> --shiki-foreground (plain code text)
+    //   type    #43644F -> --shiki-token-string-expression
+    //   operator#626B64 -> --shiki-token-punctuation
     const SYNTAX_CSS = `
 /* The server-rendered boot stylesheet paints a pure white (light) or near
    black (dark) canvas before the React tree mounts. Repaint that canvas with
@@ -321,24 +337,42 @@ window.__ModuleLoader__.load({
    query keeps the first paint correct while the app is following the system
    scheme and has not written its own attribute yet; once it has, the
    attribute rules below win. */
-html:root { color: #343A35; }
-html body { background-color: #F4F1E9; }
+html:root { color: #343A36; }
+html body { background-color: #EDEEEB; }
 @media (prefers-color-scheme: dark) {
   html:root { color: #E2E8DF; }
   html body { background-color: #202824; }
 }
 html:root:has(body[data-ds-dark-theme]) { color: #E2E8DF; }
 html body[data-ds-dark-theme] { background-color: #202824; }
+
+/* Two elements still paint with the browser default instead of a token: the
+   markdown rule (a literal mid grey) and text selection (the UA highlight).
+   Both are restated here so no unthemed colour survives a scheme switch. */
+html ._markdown_13jw0_5 hr,
+html .md-hr {
+  border-top-color: #D3D8D1;
+}
+html body[data-ds-dark-theme] ._markdown_13jw0_5 hr,
+html body[data-ds-dark-theme] .md-hr {
+  border-top-color: #435248;
+}
+html ::selection { background-color: #DCE5DC; color: #343A36; }
+html body[data-ds-dark-theme] ::selection { background-color: #3B5145; color: #E2E8DF; }
 html:root {
-  --shiki-token-constant: #8A5F2B;
-  --shiki-token-string: #4F7043;
-  --shiki-token-comment: #5E6963;
-  --shiki-token-keyword: #6B4F8A;
-  --shiki-token-parameter: #80512F;
-  --shiki-token-function: #38607A;
-  --shiki-token-string-expression: #4A6B3E;
+  /* Plain code text and the code surface follow the active theme instead of
+     being pinned, so the dark scheme keeps its own legible pair. */
+  --shiki-foreground: var(--dsw-alias-label-primary);
+  --shiki-background: var(--dsw-alias-markdown-code-block);
+  --shiki-token-constant: #7C5A28;
+  --shiki-token-string: #3F633F;
+  --shiki-token-comment: #58635B;
+  --shiki-token-keyword: #795C8A;
+  --shiki-token-parameter: #7C5A28;
+  --shiki-token-function: #416F85;
+  --shiki-token-string-expression: #43644F;
   --shiki-token-punctuation: #626B64;
-  --shiki-token-link: #3A5C4D;
+  --shiki-token-link: #4C6E59;
 }
 html body[data-ds-dark-theme] {
   --shiki-token-constant: #D6AD72;
