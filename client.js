@@ -26,7 +26,7 @@ window.__ModuleLoader__.load({
       accent2: '#80512F',     // 辅助色 (also the light warning colour)
       btnText: '#FAF8F3',     // text on a filled accent button
       selected: '#E1E8DE',    // 选中背景
-      hover: '#EBE7DC',       // derived: hover wash between page and code
+      hover: '#EDEAE1',       // derived: hover wash, light enough to keep #626B64 at 4.59:1
       success: '#47765B',
       success2: '#5A8C6E',
       successBg: '#E6EFE6',
@@ -317,8 +317,17 @@ window.__ModuleLoader__.load({
     const SYNTAX_CSS = `
 /* The server-rendered boot stylesheet paints a pure white (light) or near
    black (dark) canvas before the React tree mounts. Repaint that canvas with
-   the theme surface so no flash of pure white/black is visible. */
+   the theme surface so no flash of pure white/black is visible. The media
+   query keeps the first paint correct while the app is following the system
+   scheme and has not written its own attribute yet; once it has, the
+   attribute rules below win. */
+html:root { color: #343A35; }
 html body { background-color: #F4F1E9; }
+@media (prefers-color-scheme: dark) {
+  html:root { color: #E2E8DF; }
+  html body { background-color: #202824; }
+}
+html:root:has(body[data-ds-dark-theme]) { color: #E2E8DF; }
 html body[data-ds-dark-theme] { background-color: #202824; }
 html:root {
   --shiki-token-constant: #8A5F2B;
