@@ -76,6 +76,7 @@ The plugin adds no settings page of its own — switching, following the system 
 - Recolors the boot canvas. The server-rendered HTML hardcodes a `#fff` light canvas and a `#151517` dark canvas before the React tree mounts; both are repainted with the theme surface so no pure white or pure black frame flashes on load.
 - Recolors code syntax by restating the nine `--shiki-token-*` variables of the built-in highlighter, one set for light and one for dark.
 - On a profile that has never stored a preference, selects light once, so a first visit opens in Soft Ivory. After that the stored preference — light, dark or system — is respected and never overwritten.
+- Switching through the Appearance row repaints the whole interface on the spot, with no reload, and the choice is stored so it survives a reload and an app restart.
 
 ## Contrast
 
@@ -85,12 +86,17 @@ Every normal-text pair reaches WCAG AA (4.5:1) or better, measured against the s
 |---|---|---|
 | Primary text on page background | 10.32:1 | 12.11:1 |
 | Primary text on content background | 10.98:1 | 10.52:1 |
+| Primary text on selected background | 9.32:1 | 6.88:1 |
 | Secondary text on content background | 5.20:1 | 5.95:1 |
+| Secondary text on sidebar | 4.66:1 | 5.95:1 |
+| Secondary text on hover wash | 4.59:1 | 5.38:1 |
 | Primary accent on content background | 5.65:1 | 5.98:1 |
 | Secondary accent on content background | 6.31:1 | 6.29:1 |
+| Button label on a filled accent button | 5.65:1 | 6.89:1 |
+| Success on content background | 4.93:1 | 5.98:1 |
 | Error on content background | 5.51:1 | 5.16:1 |
 
-Code syntax on the code background: keyword 5.71:1 / 7.67:1, string 4.76:1 / 8.76:1, number 4.73:1 / 7.71:1, function 5.69:1 / 7.64:1, comment 4.83:1 / 5.04:1 (light / dark).
+Code syntax, measured on the code background it renders on (`#EEECE4` light, `#1B231F` dark): keyword 5.71:1 / 7.67:1, string 4.76:1 / 8.76:1, number 4.73:1 / 7.71:1, function 5.69:1 / 7.64:1, comment 4.83:1 / 5.04:1, variable 9.85:1 / 12.89:1, punctuation 4.66:1 / 7.29:1.
 
 ## Requirements
 
