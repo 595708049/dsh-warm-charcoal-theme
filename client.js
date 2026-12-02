@@ -123,6 +123,8 @@ window.__ModuleLoader__.load({
       '--dsw-alias-label-primary-dimmed': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-primary-bluish': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-primary-foreground': p(LIGHT.btnText, DARK.btnText),
+      // Label sitting ON a filled accent (send button and friends).
+      '--dsw-alias-label-on-color': p(LIGHT.btnText, DARK.btnText),
       '--dsw-alias-label-primary-inverted': p(LIGHT.btnText, DARK.btnText),
       '--dsw-alias-label-document-preview': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-deep-diving': p(LIGHT.accent, DARK.accent),
