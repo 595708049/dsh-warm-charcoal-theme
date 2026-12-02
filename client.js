@@ -1,38 +1,74 @@
-﻿window.__ModuleLoader__.load({
+window.__ModuleLoader__.load({
   id: 'dsh-warm-charcoal-theme',
   factory() {
     const PACKAGE = 'dsh-warm-charcoal-theme';
     const SETTINGS_NS = 'ui-theme';
     const PREFERENCE_FIELD = 'preference';
 
-    // ---- Semantic palette (the user's design tokens) -----------------------
+    // ---- Semantic palette --------------------------------------------------
+    // Light  = Soft Ivory   (柔和暖灰象牙白)
+    // Dark   = Deep Forest  (深空灰绿柔和薄荷)
+    // Every value below is one of the user's design tokens or a neighbour
+    // derived from it; no pure #FFFFFF and no pure #000000 is used anywhere.
     const LIGHT = {
-      page: '#F7F7F2',       // 页面背景
-      sidebar: '#F5F5F0',    // 侧边栏背景
-      card: '#FFFFFF',       // 内容卡片
-      input: '#FFFFFF',      // 输入框背景
-      text: '#252525',       // 主文字
-      textSub: '#737373',    // 次级文字
-      border: '#E5E5DF',     // 边框
-      accent: '#397C68',     // 主强调色
-      accentHover: '#2E6857',
-      btnText: '#FFFFFF',    // 按钮文字
-      selected: '#E5EEE8',   // 选中背景
-      hover: '#ECEDE7',      // Hover 背景
+      page: '#F4F1E9',        // 页面背景
+      sidebar: '#EEECE4',     // 侧边栏
+      card: '#FAF8F3',        // 内容背景
+      cardAlt: '#F6F3EC',     // nested surface, one step below the card
+      input: '#FAF8F3',       // 输入框背景
+      code: '#EEECE4',        // 代码背景
+      text: '#343A35',        // 主文字
+      textSub: '#626B64',     // 次级文字
+      textDim: '#B3ADA0',     // placeholder / disabled
+      border: '#D9D5CA',      // 边框
+      accent: '#456B5A',      // 主色
+      accentHover: '#3A5C4D', // derived: accent one step darker
+      accent2: '#80512F',     // 辅助色 (also the light warning colour)
+      btnText: '#FAF8F3',     // text on a filled accent button
+      selected: '#E1E8DE',    // 选中背景
+      hover: '#EBE7DC',       // derived: hover wash between page and code
+      success: '#47765B',
+      success2: '#5A8C6E',
+      successBg: '#E6EFE6',
+      error: '#A94442',
+      error2: '#C25E5B',
+      warn: '#80512F',
+      warn2: '#9A6A3F',
+      warnBg: '#F6EDE3',
+      done: '#5F5590',
+      scroll: '#CFCABE',
+      scrollHover: '#B3ADA0',
+      ghost: '#3F4741',
     };
     const DARK = {
-      page: '#1E1E1E',
-      sidebar: '#262626',
-      card: '#303030',
-      input: '#262626',
-      text: '#E5E5E5',
-      textSub: '#A3A3A3',
-      border: '#3A3A3A',
-      accent: '#78B89E',
-      accentHover: '#8FC7B0',
-      btnText: '#1E1E1E',
-      selected: '#30483D',
-      hover: '#333333',
+      page: '#202824',
+      sidebar: '#28332D',
+      card: '#28332D',
+      cardAlt: '#303D35',
+      input: '#303D35',
+      code: '#1B231F',
+      text: '#E2E8DF',
+      textSub: '#A5B2A7',
+      textDim: '#5B6B60',
+      border: '#435248',
+      accent: '#8DB9A0',
+      accentHover: '#A2C9B3',
+      accent2: '#D6AD72',
+      btnText: '#202824',
+      selected: '#3B5145',
+      hover: '#2E3A33',
+      success: '#8DB9A0',
+      success2: '#A2C9B3',
+      successBg: '#2C3B32',
+      error: '#E08C85',
+      error2: '#E9A6A0',
+      warn: '#D6AD72',
+      warn2: '#E0BE8C',
+      warnBg: '#33291F',
+      done: '#A99ADB',
+      scroll: '#4C5B51',
+      scrollHover: '#5B6B60',
+      ghost: '#435248',
     };
 
     const p = (light, dark = light) => ({ light, dark });
@@ -42,19 +78,19 @@
       // Surfaces
       '--dsw-alias-bg-base': p(LIGHT.page, DARK.page),
       '--dsw-alias-bg-layer-1': p(LIGHT.card, DARK.card),
-      '--dsw-alias-bg-layer-2': p(LIGHT.card, DARK.card),
+      '--dsw-alias-bg-layer-2': p(LIGHT.cardAlt, DARK.cardAlt),
       '--dsw-alias-bg-layer-3': p(LIGHT.card, DARK.card),
       '--dsw-alias-bg-overlay': p(LIGHT.card, DARK.card),
       '--dsw-alias-bg-module-platform': p(LIGHT.input, DARK.input),
       '--dsw-alias-bg-multi-select': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-bg-document-preview': p(LIGHT.sidebar, DARK.page),
-      '--dsw-alias-bg-document-selection': p('rgba(57,124,104,0.30)', 'rgba(120,184,158,0.28)'),
-      '--dsw-alias-bg-skeleton': p('rgba(37,37,37,0.06)', 'rgba(229,229,229,0.08)'),
-      '--dsw-alias-bg-mask-1': p('rgba(0,0,0,0.24)', 'rgba(0,0,0,0.50)'),
-      '--dsw-alias-bg-mask-2': p('rgba(0,0,0,0.12)', 'rgba(0,0,0,0.20)'),
-      '--dsw-alias-bg-mask-3': p('rgba(0,0,0,0.48)', 'rgba(0,0,0,0.48)'),
-      '--dsw-alias-bg-mask-photo': p('rgba(0,0,0,0.88)', 'rgba(0,0,0,0.88)'),
-      '--dsw-alias-bg-mask-drop': p('rgba(255,255,255,0.70)', 'rgba(38,38,38,0.70)'),
+      '--dsw-alias-bg-document-selection': p('rgba(69,107,90,0.28)', 'rgba(141,185,160,0.26)'),
+      '--dsw-alias-bg-skeleton': p('rgba(52,58,53,0.06)', 'rgba(226,232,223,0.08)'),
+      '--dsw-alias-bg-mask-1': p('rgba(32,40,36,0.22)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-2': p('rgba(32,40,36,0.11)', 'rgba(0,0,0,0.20)'),
+      '--dsw-alias-bg-mask-3': p('rgba(32,40,36,0.46)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-photo': p('rgba(32,40,36,0.86)', 'rgba(0,0,0,0.88)'),
+      '--dsw-alias-bg-mask-drop': p('rgba(250,248,243,0.72)', 'rgba(40,51,45,0.72)'),
 
       // Borders
       '--dsw-alias-border-l1': p(LIGHT.border, DARK.border),
@@ -62,8 +98,8 @@
       '--dsw-alias-border-l2-darkmode-thin': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l3': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l4': p(LIGHT.border, DARK.border),
-      '--dsw-alias-border-inverted': p('rgba(255,255,255,0.00)', 'rgba(255,255,255,0.06)'),
-      '--dsw-alias-border-inverted2': p('rgba(255,255,255,0.00)', 'rgba(255,255,255,0.08)'),
+      '--dsw-alias-border-inverted': p('rgba(250,248,243,0.00)', 'rgba(226,232,223,0.06)'),
+      '--dsw-alias-border-inverted2': p('rgba(250,248,243,0.00)', 'rgba(226,232,223,0.08)'),
 
       // Brand / accent
       '--dsw-alias-brand-primary': p(LIGHT.accent, DARK.accent),
@@ -77,7 +113,7 @@
       '--dsw-alias-label-secondary': p(LIGHT.textSub, DARK.textSub),
       '--dsw-alias-label-tertiary': p(LIGHT.textSub, DARK.textSub),
       '--dsw-alias-label-caption': p(LIGHT.textSub, DARK.textSub),
-      '--dsw-alias-label-dimmed': p('#B9B9B2', '#4A4A4A'),
+      '--dsw-alias-label-dimmed': p(LIGHT.textDim, DARK.textDim),
       '--dsw-alias-label-primary-dimmed': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-primary-bluish': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-primary-foreground': p(LIGHT.btnText, DARK.btnText),
@@ -85,7 +121,7 @@
       '--dsw-alias-label-document-preview': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-deep-diving': p(LIGHT.accent, DARK.accent),
       '--dsw-alias-label-deep-diving-shimmer': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-label-shimmer': p('rgba(37,37,37,0.30)', 'rgba(229,229,229,0.45)'),
+      '--dsw-alias-label-shimmer': p('rgba(52,58,53,0.28)', 'rgba(226,232,223,0.44)'),
       '--dsw-alias-menu-icon': p(LIGHT.textSub, DARK.textSub),
 
       // Interactive states
@@ -93,7 +129,7 @@
       '--dsw-alias-interactive-bg-hover-solid': p(LIGHT.hover, DARK.hover),
       '--dsw-alias-interactive-bg-hover-accent': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-interactive-bg-active': p(LIGHT.selected, DARK.selected),
-      '--dsw-alias-interactive-bg-hover-danger': p('rgba(236,19,19,0.05)', 'rgba(242,90,90,0.15)'),
+      '--dsw-alias-interactive-bg-hover-danger': p('rgba(169,68,66,0.06)', 'rgba(224,140,133,0.15)'),
 
       // Buttons
       '--dsw-alias-button-primary-fill': p(LIGHT.accent, DARK.accent),
@@ -108,68 +144,68 @@
       '--dsw-alias-button-ghost-active-fill': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-button-ghost-active-hover': p(LIGHT.hover, DARK.hover),
       '--dsw-alias-button-ghost-active-border': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-button-tool-bar-fill': p('rgba(37,37,37,0.50)', 'rgba(229,229,229,0.20)'),
-      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(37,37,37,0.36)', 'rgba(229,229,229,0.16)'),
-      '--dsw-alias-button-tool-bar-hover': p('rgba(37,37,37,0.60)', 'rgba(229,229,229,0.26)'),
+      '--dsw-alias-button-tool-bar-fill': p('rgba(52,58,53,0.48)', 'rgba(226,232,223,0.20)'),
+      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(52,58,53,0.34)', 'rgba(226,232,223,0.16)'),
+      '--dsw-alias-button-tool-bar-hover': p('rgba(52,58,53,0.60)', 'rgba(226,232,223,0.26)'),
 
       // Illustration
       '--dsw-alias-illustration-background': p(LIGHT.sidebar, DARK.input),
       '--dsw-alias-illustration-surface': p(LIGHT.hover, DARK.card),
-      '--dsw-alias-illustration-backing': p('#D8D8D0', '#3A3A3A'),
-      '--dsw-alias-illustration-detail': p('#D8D8D0', '#4A4A4A'),
+      '--dsw-alias-illustration-backing': p('#D9D5CA', '#3A473E'),
+      '--dsw-alias-illustration-detail': p('#C7C1B4', '#4C5B51'),
       '--dsw-alias-illustration-inset': p(LIGHT.hover, DARK.card),
       '--dsw-alias-illustration-shadow': p(LIGHT.hover, DARK.card),
 
       // Markdown / code
       '--dsw-alias-markdown-citation': p(LIGHT.selected, DARK.input),
-      '--dsw-alias-markdown-code-block': p('#F5F5F0', '#262626'),
+      '--dsw-alias-markdown-code-block': p(LIGHT.code, DARK.code),
       '--dsw-alias-markdown-code-block-banner': p(LIGHT.sidebar, DARK.input),
       '--dsw-alias-markdown-code-segment-selected': p(LIGHT.card, DARK.card),
       '--dsw-alias-markdown-code-segment-unselected': p(LIGHT.hover, DARK.page),
-      '--dsw-alias-markdown-inline-code': p('#F5F5F0', '#333333'),
-      '--dsw-alias-markdown-placeholder': p('#B9B9B2', '#4A4A4A'),
+      '--dsw-alias-markdown-inline-code': p(LIGHT.code, DARK.input),
+      '--dsw-alias-markdown-placeholder': p(LIGHT.textDim, DARK.textDim),
       '--dsw-alias-markdown-tag': p(LIGHT.hover, DARK.input),
 
       // Scrollbar
-      '--dsw-alias-scrollbar-bg-l1': p('#D8D8D0', '#4A4A4A'),
-      '--dsw-alias-scrollbar-bg-l2': p('#D8D8D0', '#4A4A4A'),
-      '--dsw-alias-scrollbar-hover-l1': p('#B9B9B2', '#5A5A5A'),
-      '--dsw-alias-scrollbar-hover-l2': p('#B9B9B2', '#5A5A5A'),
+      '--dsw-alias-scrollbar-bg-l1': p(LIGHT.scroll, DARK.scroll),
+      '--dsw-alias-scrollbar-bg-l2': p(LIGHT.scroll, DARK.scroll),
+      '--dsw-alias-scrollbar-hover-l1': p(LIGHT.scrollHover, DARK.scrollHover),
+      '--dsw-alias-scrollbar-hover-l2': p(LIGHT.scrollHover, DARK.scrollHover),
 
-      // Semantic states (business maps to accent)
+      // Semantic states
       '--dsw-alias-state-business-primary': p(LIGHT.accent, DARK.accent),
       '--dsw-alias-state-business-tertiary': p(LIGHT.selected, DARK.selected),
-      '--dsw-alias-state-idle-primary': p('#D8D8D0', '#4A4A4A'),
-      '--dsw-alias-state-success-primary': p('#2F9E44', '#69DB7C'),
-      '--dsw-alias-state-success-secondary': p('#4ED17E', '#69DB7C'),
-      '--dsw-alias-state-success-tertiary': p('#E6FAED', '#233C2C'),
-      '--dsw-alias-state-error-primary': p('#EC1313', '#F25A5A'),
-      '--dsw-alias-state-error-secondary': p('#F25A5A', '#F25A5A'),
-      '--dsw-alias-state-warn-primary': p('#F59E0B', '#F5AD31'),
-      '--dsw-alias-state-warn-secondary': p('#F7AD31', '#F7AD31'),
-      '--dsw-alias-state-warn-label': p('#DD8629', '#DD8629'),
-      '--dsw-alias-state-warn-tertiary': p('#FEF5E7', '#27241F'),
-      '--dsw-alias-state-done-primary': p('#7C3AED', '#A78BFA'),
+      '--dsw-alias-state-idle-primary': p(LIGHT.border, '#4C5B51'),
+      '--dsw-alias-state-success-primary': p(LIGHT.success, DARK.success),
+      '--dsw-alias-state-success-secondary': p(LIGHT.success2, DARK.success2),
+      '--dsw-alias-state-success-tertiary': p(LIGHT.successBg, DARK.successBg),
+      '--dsw-alias-state-error-primary': p(LIGHT.error, DARK.error),
+      '--dsw-alias-state-error-secondary': p(LIGHT.error2, DARK.error2),
+      '--dsw-alias-state-warn-primary': p(LIGHT.warn, DARK.warn),
+      '--dsw-alias-state-warn-secondary': p(LIGHT.warn2, DARK.warn2),
+      '--dsw-alias-state-warn-label': p(LIGHT.warn, DARK.warn),
+      '--dsw-alias-state-warn-tertiary': p(LIGHT.warnBg, DARK.warnBg),
+      '--dsw-alias-state-done-primary': p(LIGHT.done, DARK.done),
 
-      // Code/file diff (semantic, kept green/red)
-      '--dsw-alias-code-diff-added': p('rgba(34,197,94,0.08)', 'rgba(34,197,94,0.12)'),
-      '--dsw-alias-code-diff-deleted': p('rgba(236,19,19,0.08)', 'rgba(242,90,90,0.12)'),
-      '--dsw-alias-file-diff-added-bg': p('rgb(230,244,231)', 'rgb(31,49,36)'),
-      '--dsw-alias-file-diff-added-gutter': p('rgb(237,247,237)', 'rgb(19,32,22)'),
-      '--dsw-alias-file-diff-added-marker': p('rgb(1,162,65)', 'rgb(65,201,119)'),
-      '--dsw-alias-file-diff-deleted-bg': p('rgb(252,230,226)', 'rgb(60,31,27)'),
-      '--dsw-alias-file-diff-deleted-gutter': p('rgb(253,236,233)', 'rgb(40,19,14)'),
-      '--dsw-alias-file-diff-deleted-marker': p('rgb(186,39,35)', 'rgb(250,66,62)'),
+      // Code / file diff
+      '--dsw-alias-code-diff-added': p('rgba(71,118,91,0.10)', 'rgba(141,185,160,0.14)'),
+      '--dsw-alias-code-diff-deleted': p('rgba(169,68,66,0.08)', 'rgba(224,140,133,0.12)'),
+      '--dsw-alias-file-diff-added-bg': p('#E8EFE6', '#283A2F'),
+      '--dsw-alias-file-diff-added-gutter': p('#EFF4EE', '#1F2C24'),
+      '--dsw-alias-file-diff-added-marker': p(LIGHT.success, DARK.success),
+      '--dsw-alias-file-diff-deleted-bg': p('#F6E4E2', '#3A2A28'),
+      '--dsw-alias-file-diff-deleted-gutter': p('#FAEDEB', '#2A1E1D'),
+      '--dsw-alias-file-diff-deleted-marker': p(LIGHT.error, DARK.error),
 
       // Switch / toast / tooltip
-      '--dsw-alias-switch-thumb': p(LIGHT.card, '#A3A3A3'),
-      '--dsw-alias-toast-bg': p('#333333', '#4A4A4A'),
-      '--dsw-alias-toast-label': p('#FFFFFF', '#E5E5E5'),
-      '--dsw-alias-tooltip-bg': p('#333333', '#4A4A4A'),
-      '--dsw-alias-tooltip-key-bg': p('#4A4A4A', '#5A5A5A'),
+      '--dsw-alias-switch-thumb': p(LIGHT.card, DARK.textSub),
+      '--dsw-alias-toast-bg': p(LIGHT.ghost, DARK.ghost),
+      '--dsw-alias-toast-label': p(LIGHT.card, DARK.text),
+      '--dsw-alias-tooltip-bg': p(LIGHT.ghost, DARK.ghost),
+      '--dsw-alias-tooltip-key-bg': p('#55605A', '#55655A'),
 
       // Turn trigger
-      '--dsw-alias-turn-trigger-bg': p('#F5F5F0', '#262626'),
+      '--dsw-alias-turn-trigger-bg': p(LIGHT.code, DARK.input),
       '--dsw-alias-turn-trigger-bg-hover': p(LIGHT.hover, DARK.hover),
 
       // Specific
@@ -182,48 +218,46 @@
       '--dsw-specific-bubble-highlight': p(LIGHT.selected, DARK.selected),
       '--dsw-specific-selector': p(LIGHT.hover, DARK.card),
       '--dsw-specific-tip': p(LIGHT.hover, DARK.card),
-      '--dsw-specific-menu': p('rgba(255,255,255,0.70)', 'rgba(38,38,38,0.64)'),
-      '--dsw-menu-surface-fill': p('rgba(255,255,255,0.70)', 'rgba(38,38,38,0.64)'),
-      '--dsw-alias-menu-group-header-fill': p('rgba(247,247,242,0.94)', 'rgba(38,38,38,0.94)'),
+      '--dsw-specific-menu': p('rgba(250,248,243,0.76)', 'rgba(40,51,45,0.70)'),
+      '--dsw-menu-surface-fill': p('rgba(250,248,243,0.76)', 'rgba(40,51,45,0.70)'),
+      '--dsw-alias-menu-group-header-fill': p('rgba(244,241,233,0.94)', 'rgba(40,51,45,0.94)'),
 
-      // Settings cards (base.css)
+      // Settings cards
       '--dsw-alias-settings-card-fill': p(LIGHT.card, DARK.card),
       '--dsw-alias-settings-card-stroke': p(LIGHT.border, DARK.border),
 
       // Onboarding
       '--dsw-alias-onboarding-accent': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-onboarding-card-fill': p('rgba(255,255,255,0.80)', 'rgba(38,38,38,0.80)'),
-      '--dsw-alias-onboarding-secondary-fill': p(LIGHT.card, '#4A4A4A'),
+      '--dsw-alias-onboarding-card-fill': p('rgba(250,248,243,0.82)', 'rgba(40,51,45,0.82)'),
+      '--dsw-alias-onboarding-secondary-fill': p(LIGHT.card, '#4C5B51'),
       '--dsw-alias-onboarding-checkbox-border': p(LIGHT.border, DARK.border),
 
-      // Elevation / shadows (neutral, warm-tinted)
+      // Elevation / shadows
       '--dsw-elevation-stroke-color': p(LIGHT.border, DARK.border),
-      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(37,37,37,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(37,37,37,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
-      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(37,37,37,0.04), 0 2px 8px 0 rgba(37,37,37,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(37,37,37,0.20), 0 12px 32px 0 rgba(37,37,37,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
+      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(32,40,36,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(32,40,36,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
+      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(32,40,36,0.04), 0 2px 8px 0 rgba(32,40,36,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(32,40,36,0.20), 0 12px 32px 0 rgba(32,40,36,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
     };
 
-    // ---- Static brand families -> green accent -----------------------------
-    // These eliminate the old DeepSeek blue where components read static tokens
-    // directly (e.g. the Appearance row icon, document selection, onboarding).
-    // The accent is darker green in light (#397C68) and lighter in dark (#78B89E),
-    // so the ramp is mode-correct in both schemes.
+    // ---- Static brand families -> the theme accent --------------------------
+    // Components that read the static ramps directly (Appearance row icon,
+    // document selection, onboarding, agent presets) must follow the accent.
     const greenLight = {
-      50: '#E5EEE8', 100: '#D8E8E0', 200: '#C0D8CC', 300: '#9CC5B4',
-      400: '#78B89E', 450: '#5B9177', 500: '#397C68', 600: '#2E6857',
-      700: '#245246', 800: '#1D3F37', 900: '#182F2A',
+      50: '#E1E8DE', 100: '#D7E1D8', 200: '#C2D1C4', 300: '#A2B9A8',
+      400: '#729980', 450: '#587F6A', 500: '#456B5A', 600: '#3A5C4D',
+      700: '#2F4B3F', 800: '#263C33', 900: '#1E3029',
     };
     const greenDark = {
-      50: '#30483D', 100: '#2A3F36', 200: '#263A32', 300: '#22342D',
-      400: '#78B89E', 450: '#8FC7B0', 500: '#78B89E', 600: '#8FC7B0',
-      700: '#4C9A7E', 800: '#3A5A4C', 900: '#2A3F36',
+      50: '#3B5145', 100: '#35483E', 200: '#31433A', 300: '#2D3E36',
+      400: '#8DB9A0', 450: '#A2C9B3', 500: '#8DB9A0', 600: '#A2C9B3',
+      700: '#6EA487', 800: '#46604F', 900: '#35483E',
     };
     const brandStatic = {};
     for (const [k, v] of Object.entries(greenLight)) {
       brandStatic[`--dsw-static-deepseek-${k}`] = p(v, greenDark[k]);
     }
-    // The blue family is the same accent ramp under a legacy name.
+    // The legacy "blue" family is the same accent ramp under an old name.
     const blueAliases = {
       '50': '50', '50p': '50', '75': '50', '100': '100', '300': '300',
       '400': '400', '450': '450', '500': '500', '600': '600', '800': '800',
@@ -234,39 +268,36 @@
     }
 
     // ---- Warm neutral ramps -------------------------------------------------
-    // Several components read the STATIC neutral tokens directly (bypassing the
-    // alias layer): the Plan / Deliverables / Schedule / Forge cards use
-    // --dsw-static-neutral-50 (light) and -850 (dark) as card fill, the
-    // sidebar-right hero uses -200/-700, and the agent-preset + Appearance row
-    // use --dsw-static-neutral-bluish-400 as the selected border. We re-tint the
-    // whole ramps warm so no cool-gray (#fafafa / #f5f5f5 / #212123) survives.
+    // Several components read the STATIC neutral tokens directly (Plan /
+    // Deliverables / Schedule cards, the sidebar hero, the selected border of
+    // agent presets). Re-tint the whole ramp so no cool grey survives.
     const neutralLight = {
-      '00': '#FFFFFF', '50': '#FFFFFF', '100': '#ECEDE7', '150': '#E5E5DF',
-      '200': '#E5E5DF', '250': '#D8D8D0', '300': '#D8D8D0', '400': '#A9A9A2',
-      '500': '#737373', '550': '#5A5A5A', '600': '#4A4A4A', '700': '#3C3C3A',
-      '800': '#2B2B2A', '850': '#262626', '900': '#1E1E1E', '1000': '#000000',
+      '00': '#FAF8F3', '50': '#FAF8F3', '100': '#F4F1E9', '150': '#EEECE4',
+      '200': '#E7E3D8', '250': '#D9D5CA', '300': '#CFCABE', '400': '#A9A398',
+      '500': '#626B64', '550': '#565F58', '600': '#4A524B', '700': '#3F4741',
+      '800': '#343A35', '850': '#2B302C', '900': '#202824', '1000': '#1B231F',
     };
     const neutralDark = {
-      '00': '#FFFFFF', '50': '#303030', '100': '#333333', '150': '#3A3A3A',
-      '200': '#3A3A3A', '250': '#4A4A4A', '300': '#4A4A4A', '400': '#8A8A8A',
-      '500': '#A3A3A3', '550': '#A3A3A3', '600': '#8A8A8A', '700': '#4A4A4A',
-      '800': '#333333', '850': '#303030', '900': '#1E1E1E', '1000': '#000000',
+      '00': '#303D35', '50': '#28332D', '100': '#303D35', '150': '#3A473E',
+      '200': '#435248', '250': '#4C5B51', '300': '#55655A', '400': '#84948A',
+      '500': '#A5B2A7', '550': '#A5B2A7', '600': '#84948A', '700': '#55655A',
+      '800': '#3A473E', '850': '#28332D', '900': '#202824', '1000': '#1B231F',
     };
     const bluishLight = {
-      '00': '#FFFFFF', '50': '#FFFFFF', '55': '#F7F7F2', '60': '#F7F7F2',
-      '75': '#ECEDE7', '90': '#ECEDE7', '100': '#ECEDE7', '150': '#E5E5DF',
-      '200': '#E5E5DF', '300': '#D8D8D0', '310': '#D8D8D0', '400': '#A9A9A2',
-      '500': '#737373', '600': '#5A5A5A', '700': '#4A4A4A', '750': '#3C3C3A',
-      '800': '#2B2B2A', '850': '#262626', '875': '#262626', '900': '#1E1E1E',
-      '950': '#1E1E1E', '1000': '#000000',
+      '00': '#FAF8F3', '50': '#FAF8F3', '55': '#F4F1E9', '60': '#F4F1E9',
+      '75': '#EEECE4', '90': '#EEECE4', '100': '#F4F1E9', '150': '#EEECE4',
+      '200': '#E7E3D8', '300': '#D9D5CA', '310': '#D9D5CA', '400': '#A9A398',
+      '500': '#626B64', '600': '#4A524B', '700': '#3F4741', '750': '#343A35',
+      '800': '#2B302C', '850': '#202824', '875': '#202824', '900': '#1B231F',
+      '950': '#1B231F', '1000': '#141A16',
     };
     const bluishDark = {
-      '00': '#FFFFFF', '50': '#303030', '55': '#262626', '60': '#262626',
-      '75': '#333333', '90': '#303030', '100': '#333333', '150': '#3A3A3A',
-      '200': '#3A3A3A', '300': '#4A4A4A', '310': '#4A4A4A', '400': '#8A8A8A',
-      '500': '#A3A3A3', '600': '#8A8A8A', '700': '#737373', '750': '#4A4A4A',
-      '800': '#333333', '850': '#303030', '875': '#303030', '900': '#262626',
-      '950': '#1E1E1E', '1000': '#000000',
+      '00': '#303D35', '50': '#28332D', '55': '#202824', '60': '#202824',
+      '75': '#303D35', '90': '#28332D', '100': '#303D35', '150': '#3A473E',
+      '200': '#435248', '300': '#4C5B51', '310': '#4C5B51', '400': '#84948A',
+      '500': '#A5B2A7', '600': '#84948A', '700': '#66756B', '750': '#55655A',
+      '800': '#3A473E', '850': '#28332D', '875': '#28332D', '900': '#202824',
+      '950': '#1B231F', '1000': '#141A16',
     };
     const neutralStatic = {};
     for (const [k, v] of Object.entries(neutralLight)) {
@@ -278,14 +309,58 @@
 
     const tokens = { ...alias, ...brandStatic, ...neutralStatic };
 
+    // ---- Syntax highlighting (shiki CSS variables) --------------------------
+    // shiki ships its own CSS-variable theme, so re-colouring code is a matter
+    // of restating the --shiki-token-* variables. The dark block is scoped to
+    // body[data-ds-dark-theme], which the web app only sets in dark mode, so the
+    // colours follow the active theme without any JavaScript.
+    const SYNTAX_CSS = `
+/* The server-rendered boot stylesheet paints a pure white (light) or near
+   black (dark) canvas before the React tree mounts. Repaint that canvas with
+   the theme surface so no flash of pure white/black is visible. */
+html body { background-color: #F4F1E9; }
+html body[data-ds-dark-theme] { background-color: #202824; }
+html:root {
+  --shiki-token-constant: #8A5F2B;
+  --shiki-token-string: #4F7043;
+  --shiki-token-comment: #5E6963;
+  --shiki-token-keyword: #6B4F8A;
+  --shiki-token-parameter: #80512F;
+  --shiki-token-function: #38607A;
+  --shiki-token-string-expression: #4A6B3E;
+  --shiki-token-punctuation: #626B64;
+  --shiki-token-link: #3A5C4D;
+}
+html body[data-ds-dark-theme] {
+  --shiki-token-constant: #D6AD72;
+  --shiki-token-string: #A8C995;
+  --shiki-token-comment: #84948A;
+  --shiki-token-keyword: #C4A7E7;
+  --shiki-token-parameter: #D6AD72;
+  --shiki-token-function: #8DB9D0;
+  --shiki-token-string-expression: #A8C995;
+  --shiki-token-punctuation: #A5B2A7;
+  --shiki-token-link: #8DB9A0;
+}
+`;
+
     return {
       inject: ['theme', 'configForms'],
       apply(ctx) {
-        // Re-skin the existing light/dark palettes.
+        // Re-skin the two built-in palettes.
         ctx.effect(() => ctx.theme.overrideTokens(PACKAGE, tokens), 'warm-charcoal-theme: palette');
 
-        // Default to light on first visit (no user preference yet); once the user
-        // chooses light/dark/system the durable override is remembered normally.
+        // Re-colour code highlighting on top of shiki's own variable theme.
+        ctx.effect(() => {
+          const style = document.createElement('style');
+          style.setAttribute('data-warm-charcoal-theme', 'syntax');
+          style.textContent = SYNTAX_CSS;
+          document.head.appendChild(style);
+          return () => style.remove();
+        }, 'warm-charcoal-theme: syntax');
+
+        // Default to light on first visit (no user preference yet); once the
+        // user picks light/dark/system the durable override is remembered.
         const form = ctx.configForms.get(SETTINGS_NS);
         const ensureDefaultLight = () => {
           const snap = form.getSnapshot();

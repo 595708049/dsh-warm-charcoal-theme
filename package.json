@@ -1,13 +1,15 @@
 {
   "name": "dsh-warm-charcoal-theme",
   "version": "1.0.0",
-  "description": "Warm Beige light palette and Dark Charcoal dark palette for DeepSeek Harness.",
+  "description": "Soft Ivory light palette and Deep Forest dark palette for DeepSeek Harness.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
     "theme",
     "dark-mode",
-    "palette"
+    "palette",
+    "eye-comfort",
+    "syntax-highlighting"
   ],
   "license": "MIT",
   "author": "595708049",
