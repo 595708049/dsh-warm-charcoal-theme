@@ -354,10 +354,12 @@ html body[data-ds-dark-theme] { background-color: #202824; }
 html ._markdown_13jw0_5 hr,
 html .md-hr {
   border-top-color: #D3D8D1;
+  color: #D3D8D1;
 }
 html body[data-ds-dark-theme] ._markdown_13jw0_5 hr,
 html body[data-ds-dark-theme] .md-hr {
   border-top-color: #435248;
+  color: #435248;
 }
 html ::selection { background-color: #DCE5DC; color: #343A36; }
 html body[data-ds-dark-theme] ::selection { background-color: #3B5145; color: #E2E8DF; }
