@@ -6,43 +6,44 @@ window.__ModuleLoader__.load({
     const PREFERENCE_FIELD = 'preference';
 
     // ---- Semantic palette --------------------------------------------------
-    // Light = Comfort Light (舒适亮色) — the requested HEX values, lowered as a
-    //         whole to an eye-comfort level (see "Eye-comfort tuning" below).
+    // Light = Comfort Light (舒适亮色) — low-saturation grey-green, lifted to a
+    //         level that reads as an ordinary light UI without reaching paper
+    //         white (see "Eye-comfort tuning" below).
     // Dark  = Deep Forest   (深林绿)   — untouched by this pass.
     //
     // EYE-COMFORT TUNING (the numbers the palette is built on):
-    //   * Every surface sits BELOW L* 96 and the page at L* 92.0, so no large
-    //     area ever reaches paper-white. Relative luminance of the page is 5.2%
-    //     lower than the previous revision (L* was 93.9).
+    //   * Every surface stays BELOW L* 98 and the page at L* 94.8, so no large
+    //     area reaches paper-white (L* 100).
     //   * Saturation stays in the 5-23% band: a low-saturation grey-green, no
     //     saturated tint anywhere, so there is no coloured after-image.
-    //   * Surfaces are separated by 1.5-4 L* only (sidebar 89.5 / code 90.4 /
-    //     page 92.0 / card 94.5 / input 95.5): enough to read the structure,
+    //   * Surfaces are separated by 1.5-4 L* only (sidebar 92.3 / code 93.0 /
+    //     page 94.8 / card 96.6 / input 97.6): enough to read the structure,
     //     shallow enough for long sessions.
     //   * The canvas left of the sidebar and behind the composer is the SAME
     //     page colour, so there is one continuous field instead of stacked
     //     bright plates.
-    //   * Body text is #313733 at 9.94:1 on the page — darker than 7:1 on
-    //     purpose: on a dimmer canvas the eye needs more weight, not less.
-    //   * Every text/surface pair clears WCAG AA 4.5:1 (min 4.53:1); body text
-    //     clears AAA for large text and is close to 7:1 everywhere.
+    //   * Body text is #2C322E at 11.51:1 on the page — darkened as the canvas
+    //     brightened, so contrast improved rather than dissolved.
+    //   * Every text/surface pair clears WCAG AA 4.5:1 (min 5.42:1) and body
+    //     text clears AAA 7:1 on every surface.
+
     const LIGHT = {
-      page: '#E7E9E2',        // 页面背景            L* 92.0
-      sidebar: '#DFE2DA',     // 左侧导航栏          L* 89.5
-      card: '#EEF0E9',        // 内容 / AI 回复区域  L* 94.5
-      cardAlt: '#E7EAE2',     // derived: nested surface, one step below `surface`
-      input: '#F1F3EC',       // 输入框              L* 95.5 (the brightest surface)
-      code: '#E1E5DD',        // 代码块              L* 90.4
-      text: '#313733',        // 主文字              9.94:1 on page
-      textSub: '#59625B',     // 次级文字            5.16:1 on page
-      textDim: '#59625B',     // 占位符 / 弱化标记（与次级文字同值）
-      border: '#C9CFC7',      // 边框                L* 82.5
-      accent: '#43684F',      // 主强调色            5.15:1 on page
-      accentHover: '#385845', // 主强调色（悬停）
+      page: '#EFF1EA',        // 页面背景            L* 94.8
+      sidebar: '#E7EAE3',     // 左侧导航栏          L* 92.3
+      card: '#F4F6EF',        // 内容 / AI 回复区域  L* 96.6
+      cardAlt: '#EDF0E8',     // derived: nested surface, one step below `card`
+      input: '#F7F9F2',       // 输入框              L* 97.6 (the brightest surface)
+      code: '#E9ECE3',        // 代码块              L* 93.0
+      text: '#2C322E',        // 主文字              11.51:1 on page
+      textSub: '#525B53',     // 次级文字            6.19:1 on page
+      textDim: '#525B53',     // 占位符 / 弱化标记（与次级文字同值）
+      border: '#CCD2CA',      // 边框                L* 83.5
+      accent: '#3D6249',      // 主强调色            6.06:1 on page
+      accentHover: '#345740', // 主强调色（悬停）
       accent2: '#755226',     // --warning, also the secondary accent
-      btnText: '#F4F7F1',     // 按钮文字（非纯白，避免按钮成为光点）
-      selected: '#D2DFD3',    // 选中状态
-      hover: '#D8DCD3',       // 悬停状态
+      btnText: '#F7FAF3',     // 按钮文字（非纯白，避免按钮成为光点）
+      selected: '#DCE7DD',    // 选中状态
+      hover: '#E2E5DD',       // 悬停状态
       success: '#3C6849',     // 成功
       success2: '#35603F',    // derived: success one step stronger
       successBg: '#DFEADD',   // derived: success tint
@@ -55,8 +56,8 @@ window.__ModuleLoader__.load({
       info: '#38657A',        // 信息
       infoBg: '#DEE7EC',      // derived: info tint
       done: '#554E78',        // derived: neutral violet for completed state
-      scroll: '#BFC6BD',      // derived: scrollbar thumb
-      scrollHover: '#A6AFA7', // derived: scrollbar thumb, hovered
+      scroll: '#C4CAC2',      // derived: scrollbar thumb
+      scrollHover: '#AAB4AB', // derived: scrollbar thumb, hovered
       ghost: '#2E332F',       // toast / tooltip background
     };
     const DARK = {
@@ -104,12 +105,12 @@ window.__ModuleLoader__.load({
       '--dsw-alias-bg-multi-select': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-bg-document-preview': p(LIGHT.sidebar, DARK.page),
       '--dsw-alias-bg-document-selection': p('rgba(76,110,89,0.30)', 'rgba(141,185,160,0.26)'),
-      '--dsw-alias-bg-skeleton': p('rgba(49,55,51,0.08)', 'rgba(226,232,223,0.08)'),
-      '--dsw-alias-bg-mask-1': p('rgba(32,37,33,0.22)', 'rgba(0,0,0,0.48)'),
-      '--dsw-alias-bg-mask-2': p('rgba(32,37,33,0.11)', 'rgba(0,0,0,0.20)'),
-      '--dsw-alias-bg-mask-3': p('rgba(32,37,33,0.46)', 'rgba(0,0,0,0.48)'),
-      '--dsw-alias-bg-mask-photo': p('rgba(32,37,33,0.86)', 'rgba(0,0,0,0.88)'),
-      '--dsw-alias-bg-mask-drop': p('rgba(238,240,233,0.72)', 'rgba(40,51,45,0.72)'),
+      '--dsw-alias-bg-skeleton': p('rgba(44,50,46,0.08)', 'rgba(226,232,223,0.08)'),
+      '--dsw-alias-bg-mask-1': p('rgba(38,43,39,0.22)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-2': p('rgba(38,43,39,0.11)', 'rgba(0,0,0,0.20)'),
+      '--dsw-alias-bg-mask-3': p('rgba(38,43,39,0.46)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-photo': p('rgba(38,43,39,0.86)', 'rgba(0,0,0,0.88)'),
+      '--dsw-alias-bg-mask-drop': p('rgba(244,246,239,0.72)', 'rgba(40,51,45,0.72)'),
 
       // Borders
       '--dsw-alias-border-l1': p(LIGHT.border, DARK.border),
@@ -117,8 +118,8 @@ window.__ModuleLoader__.load({
       '--dsw-alias-border-l2-darkmode-thin': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l3': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l4': p(LIGHT.border, DARK.border),
-      '--dsw-alias-border-inverted': p('rgba(238,240,233,0.00)', 'rgba(226,232,223,0.06)'),
-      '--dsw-alias-border-inverted2': p('rgba(238,240,233,0.00)', 'rgba(226,232,223,0.08)'),
+      '--dsw-alias-border-inverted': p('rgba(244,246,239,0.00)', 'rgba(226,232,223,0.06)'),
+      '--dsw-alias-border-inverted2': p('rgba(244,246,239,0.00)', 'rgba(226,232,223,0.08)'),
 
       // Brand / accent
       '--dsw-alias-brand-primary': p(LIGHT.accent, DARK.accent),
@@ -142,7 +143,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-label-document-preview': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-deep-diving': p(LIGHT.accent, DARK.accent),
       '--dsw-alias-label-deep-diving-shimmer': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-label-shimmer': p('rgba(49,55,51,0.30)', 'rgba(226,232,223,0.44)'),
+      '--dsw-alias-label-shimmer': p('rgba(44,50,46,0.30)', 'rgba(226,232,223,0.44)'),
       '--dsw-alias-menu-icon': p(LIGHT.textSub, DARK.textSub),
 
       // Interactive states
@@ -165,15 +166,15 @@ window.__ModuleLoader__.load({
       '--dsw-alias-button-ghost-active-fill': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-button-ghost-active-hover': p(LIGHT.hover, DARK.hover),
       '--dsw-alias-button-ghost-active-border': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-button-tool-bar-fill': p('rgba(49,55,51,0.48)', 'rgba(226,232,223,0.20)'),
-      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(49,55,51,0.34)', 'rgba(226,232,223,0.16)'),
-      '--dsw-alias-button-tool-bar-hover': p('rgba(49,55,51,0.60)', 'rgba(226,232,223,0.26)'),
+      '--dsw-alias-button-tool-bar-fill': p('rgba(44,50,46,0.48)', 'rgba(226,232,223,0.20)'),
+      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(44,50,46,0.34)', 'rgba(226,232,223,0.16)'),
+      '--dsw-alias-button-tool-bar-hover': p('rgba(44,50,46,0.60)', 'rgba(226,232,223,0.26)'),
 
       // Illustration
       '--dsw-alias-illustration-background': p(LIGHT.sidebar, DARK.input),
       '--dsw-alias-illustration-surface': p(LIGHT.hover, DARK.card),
-      '--dsw-alias-illustration-backing': p('#C9CFC7', '#3A473E'),
-      '--dsw-alias-illustration-detail': p('#BFC6BD', '#4C5B51'),
+      '--dsw-alias-illustration-backing': p('#CCD2CA', '#3A473E'),
+      '--dsw-alias-illustration-detail': p('#C4CAC2', '#4C5B51'),
       '--dsw-alias-illustration-inset': p(LIGHT.hover, DARK.card),
       '--dsw-alias-illustration-shadow': p(LIGHT.hover, DARK.card),
 
@@ -212,10 +213,10 @@ window.__ModuleLoader__.load({
       '--dsw-alias-code-diff-added': p('rgba(60,104,73,0.11)', 'rgba(141,185,160,0.14)'),
       '--dsw-alias-code-diff-deleted': p('rgba(152,64,59,0.09)', 'rgba(224,140,133,0.12)'),
       '--dsw-alias-file-diff-added-bg': p(LIGHT.successBg, '#283A2F'),
-      '--dsw-alias-file-diff-added-gutter': p('#E8EFE6', '#1F2C24'),
+      '--dsw-alias-file-diff-added-gutter': p('#EDF3EB', '#1F2C24'),
       '--dsw-alias-file-diff-added-marker': p(LIGHT.success, DARK.success),
       '--dsw-alias-file-diff-deleted-bg': p(LIGHT.errorBg, '#3A2A28'),
-      '--dsw-alias-file-diff-deleted-gutter': p('#F4E4E2', '#2A1E1D'),
+      '--dsw-alias-file-diff-deleted-gutter': p('#F7E8E6', '#2A1E1D'),
       '--dsw-alias-file-diff-deleted-marker': p(LIGHT.error, DARK.error),
 
       // Switch / toast / tooltip
@@ -239,9 +240,9 @@ window.__ModuleLoader__.load({
       '--dsw-specific-bubble-highlight': p(LIGHT.selected, DARK.selected),
       '--dsw-specific-selector': p(LIGHT.sidebar, DARK.card),
       '--dsw-specific-tip': p(LIGHT.cardAlt, DARK.card),
-      '--dsw-specific-menu': p('rgba(238,240,233,0.80)', 'rgba(40,51,45,0.70)'),
-      '--dsw-menu-surface-fill': p('rgba(238,240,233,0.80)', 'rgba(40,51,45,0.70)'),
-      '--dsw-alias-menu-group-header-fill': p('rgba(231,233,226,0.94)', 'rgba(40,51,45,0.94)'),
+      '--dsw-specific-menu': p('rgba(244,246,239,0.80)', 'rgba(40,51,45,0.70)'),
+      '--dsw-menu-surface-fill': p('rgba(244,246,239,0.80)', 'rgba(40,51,45,0.70)'),
+      '--dsw-alias-menu-group-header-fill': p('rgba(239,241,234,0.94)', 'rgba(40,51,45,0.94)'),
 
       // Settings cards
       '--dsw-alias-settings-card-fill': p(LIGHT.card, DARK.card),
@@ -249,25 +250,25 @@ window.__ModuleLoader__.load({
 
       // Onboarding
       '--dsw-alias-onboarding-accent': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-onboarding-card-fill': p('rgba(238,240,233,0.86)', 'rgba(40,51,45,0.82)'),
+      '--dsw-alias-onboarding-card-fill': p('rgba(244,246,239,0.86)', 'rgba(40,51,45,0.82)'),
       '--dsw-alias-onboarding-secondary-fill': p(LIGHT.card, '#4C5B51'),
       '--dsw-alias-onboarding-checkbox-border': p(LIGHT.border, DARK.border),
 
       // Elevation / shadows
       '--dsw-elevation-stroke-color': p(LIGHT.border, DARK.border),
-      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(32,37,33,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(32,37,33,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
-      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(32,37,33,0.04), 0 2px 8px 0 rgba(32,37,33,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(32,37,33,0.20), 0 12px 32px 0 rgba(32,37,33,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
+      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(38,43,39,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(38,43,39,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
+      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(38,43,39,0.04), 0 2px 8px 0 rgba(38,43,39,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(38,43,39,0.20), 0 12px 32px 0 rgba(38,43,39,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
     };
 
     // ---- Static brand families -> the theme accent --------------------------
     // Components that read the static ramps directly (Appearance row icon,
     // document selection, onboarding, agent presets) must follow the accent.
     const greenLight = {
-      50: '#D2DFD3', 100: '#C6D6C8', 200: '#AFC6B4', 300: '#8FAD96',
-      400: '#628B70', 450: '#527A60', 500: '#43684F', 600: '#385845',
-      700: '#2F4B3B', 800: '#273E31', 900: '#1F3227',
+      50: '#DCE7DD', 100: '#CADCCB', 200: '#B0C7B4', 300: '#8FAE96',
+      400: '#60876E', 450: '#4E745E', 500: '#3D6249', 600: '#345740',
+      700: '#2C4A38', 800: '#223B2E', 900: '#1A3023',
     };
     const greenDark = {
       50: '#3B5145', 100: '#35483E', 200: '#31433A', 300: '#2D3E36',
@@ -293,10 +294,10 @@ window.__ModuleLoader__.load({
     // Deliverables / Schedule cards, the sidebar hero, the selected border of
     // agent presets). Re-tint the whole ramp so no cool grey survives.
     const neutralLight = {
-      '00': '#F1F3EC', '50': '#EEF0E9', '100': '#E7E9E2', '150': '#E7EAE2',
-      '200': '#DFE2DA', '250': '#C9CFC7', '300': '#BFC6BD', '400': '#8A948C',
-      '500': '#59625B', '550': '#525A54', '600': '#47504A', '700': '#3C443F',
-      '800': '#313733', '850': '#2A302C', '900': '#232826', '1000': '#1C211E',
+      '00': '#F7F9F2', '50': '#F4F6EF', '100': '#EFF1EA', '150': '#EDF0E8',
+      '200': '#E7EAE3', '250': '#CCD2CA', '300': '#C4CAC2', '400': '#8C968E',
+      '500': '#525B53', '550': '#4B544C', '600': '#414A44', '700': '#373F3A',
+      '800': '#2C322E', '850': '#262B27', '900': '#202522', '1000': '#191E1B',
     };
     const neutralDark = {
       '00': '#303D35', '50': '#28332D', '100': '#303D35', '150': '#3A473E',
@@ -305,12 +306,12 @@ window.__ModuleLoader__.load({
       '800': '#3A473E', '850': '#28332D', '900': '#202824', '1000': '#1B231F',
     };
     const bluishLight = {
-      '00': '#F1F3EC', '50': '#F1F3EC', '55': '#E7E9E2', '60': '#E7E9E2',
-      '75': '#E1E5DD', '90': '#DFE2DA', '100': '#E7E9E2', '150': '#DFE2DA',
-      '200': '#C9CFC7', '300': '#BFC6BD', '310': '#BFC6BD', '400': '#8A948C',
-      '500': '#59625B', '600': '#47504A', '700': '#3C443F', '750': '#313733',
-      '800': '#2A302C', '850': '#232826', '875': '#232826', '900': '#1C211E',
-      '950': '#1C211E', '1000': '#171B18',
+      '00': '#F7F9F2', '50': '#F7F9F2', '55': '#EFF1EA', '60': '#EFF1EA',
+      '75': '#E9ECE3', '90': '#E7EAE3', '100': '#EFF1EA', '150': '#E7EAE3',
+      '200': '#CCD2CA', '300': '#C4CAC2', '310': '#C4CAC2', '400': '#8C968E',
+      '500': '#525B53', '600': '#414A44', '700': '#373F3A', '750': '#2C322E',
+      '800': '#262B27', '850': '#202522', '875': '#202522', '900': '#191E1B',
+      '950': '#191E1B', '1000': '#141A16',
     };
     const bluishDark = {
       '00': '#303D35', '50': '#28332D', '55': '#202824', '60': '#202824',
@@ -337,15 +338,15 @@ window.__ModuleLoader__.load({
     // colours follow the active theme without any JavaScript.
     //
     // Light mapping of the eye-comfort syntax palette (all >= 4.5:1 on the
-    // code surface #E1E5DD):
-    //   keyword #6E5480 -> --shiki-token-keyword        5.07:1
-    //   string  #3B5D3B -> --shiki-token-string         5.85:1
-    //   number  #74521F -> --shiki-token-constant / -parameter  5.54:1
-    //   function#38657A -> --shiki-token-function       4.97:1
-    //   comment #525C54 -> --shiki-token-comment        5.45:1
-    //   variable#313733 -> --shiki-foreground (plain code text) 9.54:1
-    //   type    #3F5F49 -> --shiki-token-string-expression 5.59:1
-    //   operator#59625B -> --shiki-token-punctuation    4.95:1
+    // code surface #E9ECE3):
+    //   keyword #6E5480 -> --shiki-token-keyword        5.42:1
+    //   string  #3B5D3B -> --shiki-token-string         6.24:1
+    //   number  #74521F -> --shiki-token-constant / -parameter  5.92:1
+    //   function#38657A -> --shiki-token-function       5.31:1
+    //   comment #525C54 -> --shiki-token-comment        5.82:1
+    //   variable#2C322E -> --shiki-foreground (plain code text) 10.96:1
+    //   type    #3F5F49 -> --shiki-token-string-expression 5.97:1
+    //   operator#525B53 -> --shiki-token-punctuation    5.90:1
     const SYNTAX_CSS = `
 /* The server-rendered boot stylesheet paints a pure white (light) or near
    black (dark) canvas before the React tree mounts. Repaint that canvas with
@@ -353,8 +354,8 @@ window.__ModuleLoader__.load({
    query keeps the first paint correct while the app is following the system
    scheme and has not written its own attribute yet; once it has, the
    attribute rules below win. */
-html:root { color: #313733; }
-html body { background-color: #E7E9E2; }
+html:root { color: #2C322E; }
+html body { background-color: #EFF1EA; }
 @media (prefers-color-scheme: dark) {
   html:root { color: #E2E8DF; }
   html body { background-color: #202824; }
@@ -367,15 +368,15 @@ html body[data-ds-dark-theme] { background-color: #202824; }
    Both are restated here so no unthemed colour survives a scheme switch. */
 html ._markdown_13jw0_5 hr,
 html .md-hr {
-  border-top-color: #C9CFC7;
-  color: #C9CFC7;
+  border-top-color: #CCD2CA;
+  color: #CCD2CA;
 }
 html body[data-ds-dark-theme] ._markdown_13jw0_5 hr,
 html body[data-ds-dark-theme] .md-hr {
   border-top-color: #435248;
   color: #435248;
 }
-html ::selection { background-color: #D2DFD3; color: #313733; }
+html ::selection { background-color: #DCE7DD; color: #2C322E; }
 html body[data-ds-dark-theme] ::selection { background-color: #3B5145; color: #E2E8DF; }
 html:root {
   /* Plain code text and the code surface follow the active theme instead of
@@ -389,8 +390,8 @@ html:root {
   --shiki-token-parameter: #74521F;
   --shiki-token-function: #38657A;
   --shiki-token-string-expression: #3F5F49;
-  --shiki-token-punctuation: #59625B;
-  --shiki-token-link: #43684F;
+  --shiki-token-punctuation: #525B53;
+  --shiki-token-link: #3D6249;
 }
 html body[data-ds-dark-theme] {
   --shiki-token-constant: #D6AD72;
