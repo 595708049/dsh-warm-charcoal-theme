@@ -41,41 +41,34 @@ Code syntax, by token:
 | Function | `#38657A` | `#8DB9D0` |
 | Comment | `#525C54` | `#84948A` |
 | Variable | `#313733` | `#E2E8DF` |
-| Type | `#3F5F49` | `#A2C9B3` |
+| Type | `#3F5F49` | `#A8C995` |
 | Punctuation / operator | `#59625B` | `#A5B2A7` |
 
 ## Install
 
-Pick whichever line matches where you are installing from.
-
-From the plugin market — open **Settings → Plugins → Add plugin** and paste:
-
-```
-https://github.com/595708049/dsh-warm-charcoal-theme
-```
-
-From a shell, the same source as a spec:
+From the plugin market — open **Settings → Plugins → Add plugin** and paste the
+GitHub address:
 
 ```
-dsh plugin add https://github.com/595708049/dsh-warm-charcoal-theme
+github:595708049/dsh-warm-charcoal-theme
 ```
 
-If the package is published to npm, the short form works too:
+From a shell, the same source as a spec (the market shows this exact line):
 
 ```
-dsh plugin add dsh-warm-charcoal-theme
+dsh plugin --profile web add github:595708049/dsh-warm-charcoal-theme
 ```
 
-From a checkout you already have, point at the directory (absolute path):
+From a checkout you already have, point at the directory — absolute path:
 
 ```
-dsh plugin add /absolute/path/to/dsh-warm-charcoal-theme
+dsh plugin --profile web add /absolute/path/to/dsh-warm-charcoal-theme
 ```
 
-Fully offline, from a packed tarball:
+Fully offline, from the packed tarball:
 
 ```
-dsh plugin add /absolute/path/to/dsh-warm-charcoal-theme-1.0.0.tgz
+dsh plugin --profile web add /absolute/path/to/dsh-warm-charcoal-theme-1.0.0.tgz
 ```
 
 Then reload the web UI. The palette applies immediately; switch between light and dark in **Settings → General → Appearance**.
@@ -130,7 +123,7 @@ Normal text is measured against the surface it actually renders on. Every pair b
 
 State tints are checked the same way, with the state colour drawn on its own tint: success 5.19:1, error 5.18:1, warning 5.62:1, info 5.06:1.
 
-Code syntax, measured on the code background it renders on (`#E1E5DD` light, `#1B231F` dark): keyword 5.07:1 / 7.67:1, string 5.85:1 / 8.76:1, number 5.54:1 / 7.71:1, function 4.97:1 / 7.64:1, comment 5.45:1 / 5.04:1, variable 9.54:1 / 12.89:1, type 5.59:1 / 8.83:1, punctuation 4.95:1 / 7.29:1.
+Code syntax, measured on the code background it renders on (`#E1E5DD` light, `#1B231F` dark): keyword 5.07:1 / 7.67:1, string 5.85:1 / 8.76:1, number 5.54:1 / 7.71:1, function 4.97:1 / 7.64:1, comment 5.45:1 / 5.04:1, variable 9.54:1 / 12.89:1, type 5.59:1 / 8.76:1, punctuation 4.95:1 / 7.29:1.
 
 The border ratio is not a text pair; borders are decorative separators here, and the harness also distinguishes surfaces by fill, not only by outline. No important text is dimmed with `opacity`; the only opacity-reduced control is the send button while the composer is empty, which is the harness's own disabled style.
 
