@@ -126,6 +126,10 @@ The border ratio is not a text pair; borders are decorative separators here, and
 
 Neither is applied, because the palette is delivered exactly as specified.
 
+### Code size
+
+The spec this palette was built for suggests 14–15px code at 1.5–1.7 line-height. Font size is not a token: the harness derives it from **Settings → General → 字号大小** (`--dsh-code-font-size` on `document.body`, 11px at the default content size of 14px), and line-height follows the block (`19px`, ratio 1.73). A theme can only override colours without fighting the user's own size setting, so the code size is left to that setting and the ratio is reported here instead of being forced.
+
 ## Requirements
 
 - DeepSeek Harness with the `ui-theme` client plugin (bundled).
