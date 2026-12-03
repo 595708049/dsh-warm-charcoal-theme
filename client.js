@@ -6,89 +6,94 @@ window.__ModuleLoader__.load({
     const PREFERENCE_FIELD = 'preference';
 
     // ---- Semantic palette --------------------------------------------------
-    // Light = Comfort Light (舒适亮色) — low-saturation grey-green, lifted to a
-    //         level that reads as an ordinary light UI without reaching paper
-    //         white (see "Eye-comfort tuning" below).
-    // Dark  = Deep Forest   (深林绿)   — untouched by this pass.
+    // Light = Warm Sand    (暖米砂) — a warm beige canvas, dark umber accent.
+    // Dark  = Warm Charcoal (暖炭灰) — a coffee-grey canvas, warm gold accent.
     //
-    // EYE-COMFORT TUNING (the numbers the palette is built on):
-    //   * Every surface stays BELOW L* 98 and the page at L* 94.8, so no large
-    //     area reaches paper-white (L* 100).
-    //   * Saturation stays in the 5-23% band: a low-saturation grey-green, no
-    //     saturated tint anywhere, so there is no coloured after-image.
-    //   * Surfaces are separated by 1.5-4 L* only (sidebar 92.3 / code 93.0 /
-    //     page 94.8 / card 96.6 / input 97.6): enough to read the structure,
+    // WARMTH TUNING (the numbers the palette is built on):
+    //   * Every neutral surface sits in the 70-85 degree orange-yellow hue
+    //     band with chroma held to 2-7, so it reads as sand or paper rather
+    //     than orange, and never as a cool grey.
+    //   * Light surfaces stay below L* 98 and the page at L* 94.9, so no large
+    //     area reaches paper white (L* 100).
+    //   * Surfaces are separated by 1-3 L* only (sidebar 91.8 / code 92.8 /
+    //     page 94.9 / card 96.3 / input 97.7): enough to read the structure,
     //     shallow enough for long sessions.
     //   * The canvas left of the sidebar and behind the composer is the SAME
     //     page colour, so there is one continuous field instead of stacked
     //     bright plates.
-    //   * Body text is #2C322E at 11.51:1 on the page — darkened as the canvas
-    //     brightened, so contrast improved rather than dissolved.
-    //   * Every text/surface pair clears WCAG AA 4.5:1 (min 5.42:1) and body
+    //   * The light accent is a deep umber (#7E4F2B) rather than a light
+    //     ochre: an ochre at this hue only reaches 4.43:1 on the selected
+    //     tint, while the umber clears 5.23:1 there and 6.52:1 for the
+    //     button label.
+    //   * Body text is #322D24 at 12.01:1 on the page.
+    //   * Every text/surface pair clears WCAG AA 4.5:1 (min 5.23:1) and body
     //     text clears AAA 7:1 on every surface.
 
     const LIGHT = {
-      page: '#EFF1EA',        // 页面背景            L* 94.8
-      sidebar: '#E7EAE3',     // 左侧导航栏          L* 92.3
-      card: '#F4F6EF',        // 内容 / AI 回复区域  L* 96.6
-      cardAlt: '#EDF0E8',     // derived: nested surface, one step below `card`
-      input: '#F7F9F2',       // 输入框              L* 97.6 (the brightest surface)
-      code: '#E9ECE3',        // 代码块              L* 93.0
-      text: '#2C322E',        // 主文字              11.51:1 on page
-      textSub: '#525B53',     // 次级文字            6.19:1 on page
-      textDim: '#525B53',     // 占位符 / 弱化标记（与次级文字同值）
-      border: '#CCD2CA',      // 边框                L* 83.5
-      accent: '#3D6249',      // 主强调色            6.06:1 on page
-      accentHover: '#345740', // 主强调色（悬停）
-      accent2: '#755226',     // --warning, also the secondary accent
-      btnText: '#F7FAF3',     // 按钮文字（非纯白，避免按钮成为光点）
-      selected: '#DCE7DD',    // 选中状态
-      hover: '#E2E5DD',       // 悬停状态
-      success: '#3C6849',     // 成功
-      success2: '#35603F',    // derived: success one step stronger
-      successBg: '#DFEADD',   // derived: success tint
-      error: '#98403B',       // 错误
-      error2: '#8A3A35',      // derived: error one step stronger
-      errorBg: '#F1DEDC',     // derived: error tint
-      warn: '#755226',        // 警告
-      warn2: '#67481F',       // derived: warning one step stronger
-      warnBg: '#EDE5D9',      // derived: warning tint
-      info: '#38657A',        // 信息
-      infoBg: '#DEE7EC',      // derived: info tint
-      done: '#554E78',        // derived: neutral violet for completed state
-      scroll: '#C4CAC2',      // derived: scrollbar thumb
-      scrollHover: '#AAB4AB', // derived: scrollbar thumb, hovered
-      ghost: '#2E332F',       // toast / tooltip background
+      page: '#F4F0E6',        // 页面背景            L* 94.9
+      sidebar: '#EDE7DA',     // 左侧导航栏          L* 91.8
+      card: '#F8F4EB',        // 内容 / AI 回复区域  L* 96.3
+      cardAlt: '#F2EDE2',     // derived: nested surface, one step below `card`
+      input: '#FBF8F2',       // 输入框              L* 97.7 (the brightest surface)
+      code: '#F0EADD',        // 代码块              L* 92.8
+      text: '#322D24',        // 主文字              12.01:1 on page
+      textSub: '#5C5446',     // 次级文字            6.56:1 on page
+      textDim: '#6E6556',     // 占位符 / 弱化标记  4.6:1 on page
+      border: '#D6CEBE',      // 边框                L* 83.0
+      accent: '#7E4F2B',      // 主强调色            6.07:1 on page
+      accentHover: '#6B4020', // 主强调色（悬停）
+      accent2: '#7A4F16',     // --warning, also the secondary accent
+      btnText: '#FBF8F2',     // 按钮文字（非纯白，避免按钮成为光点）
+      selected: '#EADFCB',    // 选中状态
+      hover: '#EFE9DC',       // 悬停状态
+      success: '#5A6B33',     // 成功
+      success2: '#4C5C28',    // derived: success one step stronger
+      successBg: '#E7EBD3',   // derived: success tint
+      error: '#9C3F35',       // 错误
+      error2: '#8A362C',      // derived: error one step stronger
+      errorBg: '#F3DDD7',     // derived: error tint
+      warn: '#7A4F16',        // 警告
+      warn2: '#68420F',       // derived: warning one step stronger
+      warnBg: '#F2E6D0',      // derived: warning tint
+      info: '#3F6076',        // 信息
+      infoBg: '#DDE8EC',      // derived: info tint
+      done: '#6A4F72',        // derived: warm violet for completed state
+      scroll: '#CDC4B2',      // derived: scrollbar thumb
+      scrollHover: '#B5AA96', // derived: scrollbar thumb, hovered
+      ghost: '#332E25',       // toast / tooltip background
     };
     const DARK = {
-      page: '#202824',
-      sidebar: '#28332D',
-      card: '#28332D',
-      cardAlt: '#303D35',
-      input: '#303D35',
-      code: '#1B231F',
-      text: '#E2E8DF',
-      textSub: '#A5B2A7',
-      textDim: '#5B6B60',
-      border: '#435248',
-      accent: '#8DB9A0',
-      accentHover: '#A2C9B3',
-      accent2: '#D6AD72',
-      btnText: '#202824',
-      selected: '#3B5145',
-      hover: '#2E3A33',
-      success: '#8DB9A0',
-      success2: '#A2C9B3',
-      successBg: '#2C3B32',
-      error: '#E08C85',
-      error2: '#E9A6A0',
-      warn: '#D6AD72',
-      warn2: '#E0BE8C',
-      warnBg: '#33291F',
-      done: '#A99ADB',
-      scroll: '#4C5B51',
-      scrollHover: '#5B6B60',
-      ghost: '#435248',
+      page: '#221E1A',
+      sidebar: '#2B2621',
+      card: '#2B2621',
+      cardAlt: '#332D26',
+      input: '#332D26',
+      code: '#1B1713',
+      text: '#E7E0D4',
+      textSub: '#BAB0A2',
+      textDim: '#7A7266',
+      border: '#443C33',
+      accent: '#D2A877',
+      accentHover: '#E0BB90',
+      accent2: '#DDB273',
+      btnText: '#221E1A',
+      selected: '#483A2A',
+      hover: '#2F2922',
+      success: '#A9BE7A',
+      success2: '#BCD18F',
+      successBg: '#2E3728',
+      error: '#E0928A',
+      error2: '#EBB0A8',
+      errorBg: '#3A2925',
+      warn: '#DDB273',
+      warn2: '#EAC98E',
+      warnBg: '#352C1F',
+      info: '#93B7CC',
+      infoBg: '#26313A',
+      done: '#BFA8D6',
+      scroll: '#4E463C',
+      scrollHover: '#655B4E',
+      ghost: '#443C33',
     };
 
     const p = (light, dark = light) => ({ light, dark });
@@ -104,13 +109,13 @@ window.__ModuleLoader__.load({
       '--dsw-alias-bg-module-platform': p(LIGHT.input, DARK.input),
       '--dsw-alias-bg-multi-select': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-bg-document-preview': p(LIGHT.sidebar, DARK.page),
-      '--dsw-alias-bg-document-selection': p('rgba(76,110,89,0.30)', 'rgba(141,185,160,0.26)'),
-      '--dsw-alias-bg-skeleton': p('rgba(44,50,46,0.08)', 'rgba(226,232,223,0.08)'),
-      '--dsw-alias-bg-mask-1': p('rgba(38,43,39,0.22)', 'rgba(0,0,0,0.48)'),
-      '--dsw-alias-bg-mask-2': p('rgba(38,43,39,0.11)', 'rgba(0,0,0,0.20)'),
-      '--dsw-alias-bg-mask-3': p('rgba(38,43,39,0.46)', 'rgba(0,0,0,0.48)'),
-      '--dsw-alias-bg-mask-photo': p('rgba(38,43,39,0.86)', 'rgba(0,0,0,0.88)'),
-      '--dsw-alias-bg-mask-drop': p('rgba(244,246,239,0.72)', 'rgba(40,51,45,0.72)'),
+      '--dsw-alias-bg-document-selection': p('rgba(126,79,43,0.30)', 'rgba(210,168,119,0.26)'),
+      '--dsw-alias-bg-skeleton': p('rgba(50,45,36,0.08)', 'rgba(231,224,212,0.08)'),
+      '--dsw-alias-bg-mask-1': p('rgba(40,36,30,0.22)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-2': p('rgba(40,36,30,0.11)', 'rgba(0,0,0,0.20)'),
+      '--dsw-alias-bg-mask-3': p('rgba(40,36,30,0.46)', 'rgba(0,0,0,0.48)'),
+      '--dsw-alias-bg-mask-photo': p('rgba(40,36,30,0.86)', 'rgba(0,0,0,0.88)'),
+      '--dsw-alias-bg-mask-drop': p('rgba(248,244,235,0.72)', 'rgba(43,38,33,0.72)'),
 
       // Borders
       '--dsw-alias-border-l1': p(LIGHT.border, DARK.border),
@@ -118,8 +123,8 @@ window.__ModuleLoader__.load({
       '--dsw-alias-border-l2-darkmode-thin': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l3': p(LIGHT.border, DARK.border),
       '--dsw-alias-border-l4': p(LIGHT.border, DARK.border),
-      '--dsw-alias-border-inverted': p('rgba(244,246,239,0.00)', 'rgba(226,232,223,0.06)'),
-      '--dsw-alias-border-inverted2': p('rgba(244,246,239,0.00)', 'rgba(226,232,223,0.08)'),
+      '--dsw-alias-border-inverted': p('rgba(248,244,235,0.00)', 'rgba(231,224,212,0.06)'),
+      '--dsw-alias-border-inverted2': p('rgba(248,244,235,0.00)', 'rgba(231,224,212,0.08)'),
 
       // Brand / accent
       '--dsw-alias-brand-primary': p(LIGHT.accent, DARK.accent),
@@ -143,7 +148,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-label-document-preview': p(LIGHT.text, DARK.text),
       '--dsw-alias-label-deep-diving': p(LIGHT.accent, DARK.accent),
       '--dsw-alias-label-deep-diving-shimmer': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-label-shimmer': p('rgba(44,50,46,0.30)', 'rgba(226,232,223,0.44)'),
+      '--dsw-alias-label-shimmer': p('rgba(50,45,36,0.30)', 'rgba(231,224,212,0.44)'),
       '--dsw-alias-menu-icon': p(LIGHT.textSub, DARK.textSub),
 
       // Interactive states
@@ -151,7 +156,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-interactive-bg-hover-solid': p(LIGHT.hover, DARK.hover),
       '--dsw-alias-interactive-bg-hover-accent': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-interactive-bg-active': p(LIGHT.selected, DARK.selected),
-      '--dsw-alias-interactive-bg-hover-danger': p('rgba(152,64,59,0.09)', 'rgba(224,140,133,0.15)'),
+      '--dsw-alias-interactive-bg-hover-danger': p('rgba(156,63,53,0.09)', 'rgba(224,146,138,0.15)'),
 
       // Buttons
       '--dsw-alias-button-primary-fill': p(LIGHT.accent, DARK.accent),
@@ -166,15 +171,15 @@ window.__ModuleLoader__.load({
       '--dsw-alias-button-ghost-active-fill': p(LIGHT.selected, DARK.selected),
       '--dsw-alias-button-ghost-active-hover': p(LIGHT.hover, DARK.hover),
       '--dsw-alias-button-ghost-active-border': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-button-tool-bar-fill': p('rgba(44,50,46,0.48)', 'rgba(226,232,223,0.20)'),
-      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(44,50,46,0.34)', 'rgba(226,232,223,0.16)'),
-      '--dsw-alias-button-tool-bar-hover': p('rgba(44,50,46,0.60)', 'rgba(226,232,223,0.26)'),
+      '--dsw-alias-button-tool-bar-fill': p('rgba(50,45,36,0.48)', 'rgba(231,224,212,0.20)'),
+      '--dsw-alias-button-tool-bar-fill-invisible': p('rgba(50,45,36,0.34)', 'rgba(231,224,212,0.16)'),
+      '--dsw-alias-button-tool-bar-hover': p('rgba(50,45,36,0.60)', 'rgba(231,224,212,0.26)'),
 
       // Illustration
       '--dsw-alias-illustration-background': p(LIGHT.sidebar, DARK.input),
       '--dsw-alias-illustration-surface': p(LIGHT.hover, DARK.card),
-      '--dsw-alias-illustration-backing': p('#CCD2CA', '#3A473E'),
-      '--dsw-alias-illustration-detail': p('#C4CAC2', '#4C5B51'),
+      '--dsw-alias-illustration-backing': p('#D6CEBE', '#3A332B'),
+      '--dsw-alias-illustration-detail': p('#CDC4B2', '#4E463C'),
       '--dsw-alias-illustration-inset': p(LIGHT.hover, DARK.card),
       '--dsw-alias-illustration-shadow': p(LIGHT.hover, DARK.card),
 
@@ -197,7 +202,7 @@ window.__ModuleLoader__.load({
       // Semantic states
       '--dsw-alias-state-business-primary': p(LIGHT.accent, DARK.accent),
       '--dsw-alias-state-business-tertiary': p(LIGHT.selected, DARK.selected),
-      '--dsw-alias-state-idle-primary': p(LIGHT.border, '#4C5B51'),
+      '--dsw-alias-state-idle-primary': p(LIGHT.border, '#4E463C'),
       '--dsw-alias-state-success-primary': p(LIGHT.success, DARK.success),
       '--dsw-alias-state-success-secondary': p(LIGHT.success2, DARK.success2),
       '--dsw-alias-state-success-tertiary': p(LIGHT.successBg, DARK.successBg),
@@ -210,13 +215,13 @@ window.__ModuleLoader__.load({
       '--dsw-alias-state-done-primary': p(LIGHT.done, DARK.done),
 
       // Code / file diff
-      '--dsw-alias-code-diff-added': p('rgba(60,104,73,0.11)', 'rgba(141,185,160,0.14)'),
-      '--dsw-alias-code-diff-deleted': p('rgba(152,64,59,0.09)', 'rgba(224,140,133,0.12)'),
-      '--dsw-alias-file-diff-added-bg': p(LIGHT.successBg, '#283A2F'),
-      '--dsw-alias-file-diff-added-gutter': p('#EDF3EB', '#1F2C24'),
+      '--dsw-alias-code-diff-added': p('rgba(90,107,51,0.11)', 'rgba(169,190,122,0.14)'),
+      '--dsw-alias-code-diff-deleted': p('rgba(156,63,53,0.09)', 'rgba(224,146,138,0.12)'),
+      '--dsw-alias-file-diff-added-bg': p(LIGHT.successBg, '#2E3728'),
+      '--dsw-alias-file-diff-added-gutter': p('#F0F3E8', '#1E261C'),
       '--dsw-alias-file-diff-added-marker': p(LIGHT.success, DARK.success),
-      '--dsw-alias-file-diff-deleted-bg': p(LIGHT.errorBg, '#3A2A28'),
-      '--dsw-alias-file-diff-deleted-gutter': p('#F7E8E6', '#2A1E1D'),
+      '--dsw-alias-file-diff-deleted-bg': p(LIGHT.errorBg, '#3A2925'),
+      '--dsw-alias-file-diff-deleted-gutter': p('#FAEAE6', '#2A1D1A'),
       '--dsw-alias-file-diff-deleted-marker': p(LIGHT.error, DARK.error),
 
       // Switch / toast / tooltip
@@ -224,7 +229,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-toast-bg': p(LIGHT.ghost, DARK.ghost),
       '--dsw-alias-toast-label': p(LIGHT.card, DARK.text),
       '--dsw-alias-tooltip-bg': p(LIGHT.ghost, DARK.ghost),
-      '--dsw-alias-tooltip-key-bg': p('#454C47', '#55655A'),
+      '--dsw-alias-tooltip-key-bg': p('#4A443A', '#5A5245'),
 
       // Turn trigger
       '--dsw-alias-turn-trigger-bg': p(LIGHT.code, DARK.input),
@@ -240,9 +245,9 @@ window.__ModuleLoader__.load({
       '--dsw-specific-bubble-highlight': p(LIGHT.selected, DARK.selected),
       '--dsw-specific-selector': p(LIGHT.sidebar, DARK.card),
       '--dsw-specific-tip': p(LIGHT.cardAlt, DARK.card),
-      '--dsw-specific-menu': p('rgba(244,246,239,0.80)', 'rgba(40,51,45,0.70)'),
-      '--dsw-menu-surface-fill': p('rgba(244,246,239,0.80)', 'rgba(40,51,45,0.70)'),
-      '--dsw-alias-menu-group-header-fill': p('rgba(239,241,234,0.94)', 'rgba(40,51,45,0.94)'),
+      '--dsw-specific-menu': p('rgba(248,244,235,0.80)', 'rgba(43,38,33,0.70)'),
+      '--dsw-menu-surface-fill': p('rgba(248,244,235,0.80)', 'rgba(43,38,33,0.70)'),
+      '--dsw-alias-menu-group-header-fill': p('rgba(244,240,230,0.94)', 'rgba(43,38,33,0.94)'),
 
       // Settings cards
       '--dsw-alias-settings-card-fill': p(LIGHT.card, DARK.card),
@@ -250,30 +255,30 @@ window.__ModuleLoader__.load({
 
       // Onboarding
       '--dsw-alias-onboarding-accent': p(LIGHT.accent, DARK.accent),
-      '--dsw-alias-onboarding-card-fill': p('rgba(244,246,239,0.86)', 'rgba(40,51,45,0.82)'),
-      '--dsw-alias-onboarding-secondary-fill': p(LIGHT.card, '#4C5B51'),
+      '--dsw-alias-onboarding-card-fill': p('rgba(248,244,235,0.86)', 'rgba(43,38,33,0.82)'),
+      '--dsw-alias-onboarding-secondary-fill': p(LIGHT.card, '#4E463C'),
       '--dsw-alias-onboarding-checkbox-border': p(LIGHT.border, DARK.border),
 
       // Elevation / shadows
       '--dsw-elevation-stroke-color': p(LIGHT.border, DARK.border),
-      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(38,43,39,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(38,43,39,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
-      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(38,43,39,0.04), 0 2px 8px 0 rgba(38,43,39,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
-      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(38,43,39,0.20), 0 12px 32px 0 rgba(38,43,39,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
+      '--dsw-shadow-lv1': p('0 2px 4px 0 rgba(40,36,30,0.05)', '0 2px 4px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv1-blur': p('0 4px 12px 0 rgba(40,36,30,0.03)', '0 4px 12px 0 rgba(0,0,0,0.25)'),
+      '--dsw-shadow-lv2': p('0 4px 12px 0 rgba(40,36,30,0.04), 0 2px 8px 0 rgba(40,36,30,0.06)', '0 4px 12px 0 rgba(0,0,0,0.35), 0 2px 8px 0 rgba(0,0,0,0.30)'),
+      '--dsw-shadow-lv3': p('0 0 1px 0 rgba(40,36,30,0.20), 0 12px 32px 0 rgba(40,36,30,0.12)', '0 0 1px 0 rgba(0,0,0,0.60), 0 12px 32px 0 rgba(0,0,0,0.50)'),
     };
 
     // ---- Static brand families -> the theme accent --------------------------
     // Components that read the static ramps directly (Appearance row icon,
     // document selection, onboarding, agent presets) must follow the accent.
     const greenLight = {
-      50: '#DCE7DD', 100: '#CADCCB', 200: '#B0C7B4', 300: '#8FAE96',
-      400: '#60876E', 450: '#4E745E', 500: '#3D6249', 600: '#345740',
-      700: '#2C4A38', 800: '#223B2E', 900: '#1A3023',
+      50: '#EADFCB', 100: '#DFCFB4', 200: '#CBB38F', 300: '#B08F63',
+      400: '#8F6A40', 450: '#7E5A33', 500: '#7E4F2B', 600: '#6B4020',
+      700: '#59351A', 800: '#472B16', 900: '#372112',
     };
     const greenDark = {
-      50: '#3B5145', 100: '#35483E', 200: '#31433A', 300: '#2D3E36',
-      400: '#8DB9A0', 450: '#A2C9B3', 500: '#8DB9A0', 600: '#A2C9B3',
-      700: '#6EA487', 800: '#46604F', 900: '#35483E',
+      50: '#483A2A', 100: '#3F3225', 200: '#3A2E22', 300: '#35291F',
+      400: '#D2A877', 450: '#E0BB90', 500: '#D2A877', 600: '#E0BB90',
+      700: '#C2956A', 800: '#6B5540', 900: '#3F3225',
     };
     const brandStatic = {};
     for (const [k, v] of Object.entries(greenLight)) {
@@ -294,32 +299,32 @@ window.__ModuleLoader__.load({
     // Deliverables / Schedule cards, the sidebar hero, the selected border of
     // agent presets). Re-tint the whole ramp so no cool grey survives.
     const neutralLight = {
-      '00': '#F7F9F2', '50': '#F4F6EF', '100': '#EFF1EA', '150': '#EDF0E8',
-      '200': '#E7EAE3', '250': '#CCD2CA', '300': '#C4CAC2', '400': '#8C968E',
-      '500': '#525B53', '550': '#4B544C', '600': '#414A44', '700': '#373F3A',
-      '800': '#2C322E', '850': '#262B27', '900': '#202522', '1000': '#191E1B',
+      '00': '#FBF8F2', '50': '#F8F4EB', '100': '#F4F0E6', '150': '#F2EDE2',
+      '200': '#EDE7DA', '250': '#D6CEBE', '300': '#CDC4B2', '400': '#928A7B',
+      '500': '#5C5446', '550': '#554E41', '600': '#4A4438', '700': '#3E3930',
+      '800': '#322D24', '850': '#2B2720', '900': '#241F1A', '1000': '#1D1914',
     };
     const neutralDark = {
-      '00': '#303D35', '50': '#28332D', '100': '#303D35', '150': '#3A473E',
-      '200': '#435248', '250': '#4C5B51', '300': '#55655A', '400': '#84948A',
-      '500': '#A5B2A7', '550': '#A5B2A7', '600': '#84948A', '700': '#55655A',
-      '800': '#3A473E', '850': '#28332D', '900': '#202824', '1000': '#1B231F',
+      '00': '#332D26', '50': '#2B2621', '100': '#332D26', '150': '#3A332B',
+      '200': '#443C33', '250': '#4E463C', '300': '#5A5245', '400': '#8C8478',
+      '500': '#BAB0A2', '550': '#BAB0A2', '600': '#8C8478', '700': '#5A5245',
+      '800': '#3A332B', '850': '#2B2621', '900': '#221E1A', '1000': '#1B1713',
     };
     const bluishLight = {
-      '00': '#F7F9F2', '50': '#F7F9F2', '55': '#EFF1EA', '60': '#EFF1EA',
-      '75': '#E9ECE3', '90': '#E7EAE3', '100': '#EFF1EA', '150': '#E7EAE3',
-      '200': '#CCD2CA', '300': '#C4CAC2', '310': '#C4CAC2', '400': '#8C968E',
-      '500': '#525B53', '600': '#414A44', '700': '#373F3A', '750': '#2C322E',
-      '800': '#262B27', '850': '#202522', '875': '#202522', '900': '#191E1B',
-      '950': '#191E1B', '1000': '#141A16',
+      '00': '#FBF8F2', '50': '#FBF8F2', '55': '#F4F0E6', '60': '#F4F0E6',
+      '75': '#F0EADD', '90': '#EDE7DA', '100': '#F4F0E6', '150': '#EDE7DA',
+      '200': '#D6CEBE', '300': '#CDC4B2', '310': '#CDC4B2', '400': '#928A7B',
+      '500': '#5C5446', '600': '#4A4438', '700': '#3E3930', '750': '#322D24',
+      '800': '#2B2720', '850': '#241F1A', '875': '#241F1A', '900': '#1D1914',
+      '950': '#1D1914', '1000': '#171410',
     };
     const bluishDark = {
-      '00': '#303D35', '50': '#28332D', '55': '#202824', '60': '#202824',
-      '75': '#303D35', '90': '#28332D', '100': '#303D35', '150': '#3A473E',
-      '200': '#435248', '300': '#4C5B51', '310': '#4C5B51', '400': '#84948A',
-      '500': '#A5B2A7', '600': '#84948A', '700': '#66756B', '750': '#55655A',
-      '800': '#3A473E', '850': '#28332D', '875': '#28332D', '900': '#202824',
-      '950': '#1B231F', '1000': '#141A16',
+      '00': '#332D26', '50': '#2B2621', '55': '#221E1A', '60': '#221E1A',
+      '75': '#332D26', '90': '#2B2621', '100': '#332D26', '150': '#3A332B',
+      '200': '#443C33', '300': '#4E463C', '310': '#4E463C', '400': '#8C8478',
+      '500': '#BAB0A2', '600': '#8C8478', '700': '#6E6659', '750': '#5A5245',
+      '800': '#3A332B', '850': '#2B2621', '875': '#2B2621', '900': '#221E1A',
+      '950': '#1B1713', '1000': '#14110E',
     };
     const neutralStatic = {};
     for (const [k, v] of Object.entries(neutralLight)) {
@@ -337,16 +342,16 @@ window.__ModuleLoader__.load({
     // body[data-ds-dark-theme], which the web app only sets in dark mode, so the
     // colours follow the active theme without any JavaScript.
     //
-    // Light mapping of the eye-comfort syntax palette (all >= 4.5:1 on the
-    // code surface #E9ECE3):
-    //   keyword #6E5480 -> --shiki-token-keyword        5.42:1
-    //   string  #3B5D3B -> --shiki-token-string         6.24:1
-    //   number  #74521F -> --shiki-token-constant / -parameter  5.92:1
-    //   function#38657A -> --shiki-token-function       5.31:1
-    //   comment #525C54 -> --shiki-token-comment        5.82:1
-    //   variable#2C322E -> --shiki-foreground (plain code text) 10.96:1
-    //   type    #3F5F49 -> --shiki-token-string-expression 5.97:1
-    //   operator#525B53 -> --shiki-token-punctuation    5.90:1
+    // Light mapping of the warm syntax palette (all >= 4.5:1 on the code
+    // surface #F0EADD):
+    //   keyword #7A4E6B -> --shiki-token-keyword        5.60:1
+    //   string  #4C6132 -> --shiki-token-string         5.72:1
+    //   number  #7A4F16 -> --shiki-token-constant / -parameter  5.92:1
+    //   function#3B5D74 -> --shiki-token-function       5.83:1
+    //   comment #5C5446 -> --shiki-token-comment        6.23:1
+    //   variable#322D24 -> --shiki-foreground (plain code text) 11.40:1
+    //   type    #54662F -> --shiki-token-string-expression 5.28:1
+    //   operator#5C5446 -> --shiki-token-punctuation    6.23:1
     const SYNTAX_CSS = `
 /* The server-rendered boot stylesheet paints a pure white (light) or near
    black (dark) canvas before the React tree mounts. Repaint that canvas with
@@ -354,55 +359,55 @@ window.__ModuleLoader__.load({
    query keeps the first paint correct while the app is following the system
    scheme and has not written its own attribute yet; once it has, the
    attribute rules below win. */
-html:root { color: #2C322E; }
-html body { background-color: #EFF1EA; }
+html:root { color: #322D24; }
+html body { background-color: #F4F0E6; }
 @media (prefers-color-scheme: dark) {
-  html:root { color: #E2E8DF; }
-  html body { background-color: #202824; }
+  html:root { color: #E7E0D4; }
+  html body { background-color: #221E1A; }
 }
-html:root:has(body[data-ds-dark-theme]) { color: #E2E8DF; }
-html body[data-ds-dark-theme] { background-color: #202824; }
+html:root:has(body[data-ds-dark-theme]) { color: #E7E0D4; }
+html body[data-ds-dark-theme] { background-color: #221E1A; }
 
 /* Two elements still paint with the browser default instead of a token: the
    markdown rule (a literal mid grey) and text selection (the UA highlight).
    Both are restated here so no unthemed colour survives a scheme switch. */
 html ._markdown_13jw0_5 hr,
 html .md-hr {
-  border-top-color: #CCD2CA;
-  color: #CCD2CA;
+  border-top-color: #D6CEBE;
+  color: #D6CEBE;
 }
 html body[data-ds-dark-theme] ._markdown_13jw0_5 hr,
 html body[data-ds-dark-theme] .md-hr {
-  border-top-color: #435248;
-  color: #435248;
+  border-top-color: #443C33;
+  color: #443C33;
 }
-html ::selection { background-color: #DCE7DD; color: #2C322E; }
-html body[data-ds-dark-theme] ::selection { background-color: #3B5145; color: #E2E8DF; }
+html ::selection { background-color: #EADFCB; color: #322D24; }
+html body[data-ds-dark-theme] ::selection { background-color: #483A2A; color: #E7E0D4; }
 html:root {
   /* Plain code text and the code surface follow the active theme instead of
      being pinned, so the dark scheme keeps its own legible pair. */
   --shiki-foreground: var(--dsw-alias-label-primary);
   --shiki-background: var(--dsw-alias-markdown-code-block);
-  --shiki-token-constant: #74521F;
-  --shiki-token-string: #3B5D3B;
-  --shiki-token-comment: #525C54;
-  --shiki-token-keyword: #6E5480;
-  --shiki-token-parameter: #74521F;
-  --shiki-token-function: #38657A;
-  --shiki-token-string-expression: #3F5F49;
-  --shiki-token-punctuation: #525B53;
-  --shiki-token-link: #3D6249;
+  --shiki-token-constant: #7A4F16;
+  --shiki-token-string: #4C6132;
+  --shiki-token-comment: #5C5446;
+  --shiki-token-keyword: #7A4E6B;
+  --shiki-token-parameter: #7A4F16;
+  --shiki-token-function: #3B5D74;
+  --shiki-token-string-expression: #54662F;
+  --shiki-token-punctuation: #5C5446;
+  --shiki-token-link: #7E4F2B;
 }
 html body[data-ds-dark-theme] {
-  --shiki-token-constant: #D6AD72;
-  --shiki-token-string: #A8C995;
-  --shiki-token-comment: #84948A;
-  --shiki-token-keyword: #C4A7E7;
-  --shiki-token-parameter: #D6AD72;
-  --shiki-token-function: #8DB9D0;
-  --shiki-token-string-expression: #A8C995;
-  --shiki-token-punctuation: #A5B2A7;
-  --shiki-token-link: #8DB9A0;
+  --shiki-token-constant: #D8AE72;
+  --shiki-token-string: #A8C48A;
+  --shiki-token-comment: #9A9082;
+  --shiki-token-keyword: #C7A0D8;
+  --shiki-token-parameter: #D8AE72;
+  --shiki-token-function: #8FB8D0;
+  --shiki-token-string-expression: #B5C98F;
+  --shiki-token-punctuation: #BAB0A2;
+  --shiki-token-link: #D2A877;
 }
 `;
 

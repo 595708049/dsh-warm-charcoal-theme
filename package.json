@@ -1,13 +1,14 @@
 {
   "name": "dsh-warm-charcoal-theme",
-  "version": "1.1.0",
-  "description": "Comfort Light low-saturation light palette and Deep Forest dark palette for DeepSeek Harness.",
+  "version": "1.2.0",
+  "description": "Warm Sand warm-beige light palette and Warm Charcoal dark palette for DeepSeek Harness.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
     "theme",
     "dark-mode",
     "palette",
+    "warm",
     "eye-comfort",
     "syntax-highlighting"
   ],
