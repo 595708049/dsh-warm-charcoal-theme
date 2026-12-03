@@ -2,7 +2,7 @@
 
 A palette plugin for DeepSeek Harness built for long reading, coding and AI-chat sessions under ordinary indoor lighting. It does not add a new theme id and does not change layout or behaviour: it overrides the design tokens of the two built-in themes, so the existing **Settings → General → Appearance** switch keeps working and the harness keeps remembering the choice.
 
-- **Comfort Light** (light) — low-saturation neutral grey-green surfaces, no pure white anywhere, dark code highlighting.
+- **Comfort Light** (light) — low-saturation neutral grey-green surfaces, no pure white anywhere, darkened code highlighting.
 - **Deep Forest** (dark) — desaturated forest grey-green, no pure black anywhere.
 - Soft syntax highlighting for code blocks and inline code.
 
@@ -14,32 +14,35 @@ This is a visual-comfort palette. It does not claim to prevent myopia or treat a
 
 | | Light — Comfort Light | Dark — Deep Forest |
 |---|---|---|
-| Page background | `#EDEEEB` | `#202824` |
-| Sidebar | `#E5E7E2` | `#28332D` |
-| Content background | `#F4F5F1` | `#28332D` |
-| Input background | `#F7F8F5` | `#303D35` |
-| Primary text | `#343A36` | `#E2E8DF` |
-| Secondary text | `#626B64` | `#A5B2A7` |
-| Primary accent | `#4C6E59` | `#8DB9A0` |
-| Border | `#D3D8D1` | `#435248` |
-| Code background | `#E7EAE5` | `#1B231F` |
-| Selected background | `#DCE5DC` | `#3B5145` |
-| Success | `#477653` | `#8DB9A0` |
-| Warning | `#7E5A2E` | `#D6AD72` |
-| Error | `#A34843` | `#E08C85` |
-| Info | `#416F85` | `#8DB9D0` |
+| Page background | `#E7E9E2` | `#202824` |
+| Sidebar | `#DFE2DA` | `#28332D` |
+| Content background | `#EEF0E9` | `#28332D` |
+| Input background | `#F1F3EC` | `#303D35` |
+| Primary text | `#313733` | `#E2E8DF` |
+| Secondary text | `#59625B` | `#A5B2A7` |
+| Primary accent | `#43684F` | `#8DB9A0` |
+| Border | `#C9CFC7` | `#435248` |
+| Code background | `#E1E5DD` | `#1B231F` |
+| Selected background | `#D2DFD3` | `#3B5145` |
+| Hover wash | `#D8DCD3` | `#2E3A33` |
+| Success | `#3C6849` | `#8DB9A0` |
+| Warning | `#755226` | `#D6AD72` |
+| Error | `#98403B` | `#E08C85` |
+| Info | `#38657A` | `#8DB9D0` |
+| Button label on accent | `#F4F7F1` | `#202824` |
 
 Code syntax, by token:
 
 | Token | Light — Comfort Light | Dark — Deep Forest |
 |---|---|---|
-| Keyword | `#795C8A` | `#C4A7E7` |
-| String | `#3F633F` | `#A8C995` |
-| Number / constant | `#7C5A28` | `#D6AD72` |
-| Function | `#416F85` | `#8DB9D0` |
-| Comment | `#58635B` | `#84948A` |
-| Variable | `#343A36` | `#E2E8DF` |
-| Type | `#43644F` | `#A2C9B3` |
+| Keyword | `#6E5480` | `#C4A7E7` |
+| String | `#3B5D3B` | `#A8C995` |
+| Number / constant | `#74521F` | `#D6AD72` |
+| Function | `#38657A` | `#8DB9D0` |
+| Comment | `#525C54` | `#84948A` |
+| Variable | `#313733` | `#E2E8DF` |
+| Type | `#3F5F49` | `#A2C9B3` |
+| Punctuation / operator | `#59625B` | `#A5B2A7` |
 
 ## Install
 
@@ -83,6 +86,18 @@ The plugin adds no settings page of its own — switching, following the system 
 |---|---|
 | ![Appearance in light](assets/screenshots/settings-light.png) | ![Appearance in dark](assets/screenshots/settings-dark.png) |
 
+## How the light palette is tuned for long sessions
+
+The light palette is not simply "a light grey". Every value is chosen against four numbers: lightness, saturation, the step between surfaces, and the contrast of each pair of colours that actually meet on screen.
+
+- **No paper white.** The brightest surface is the input field at `#F1F3EC` (L\* 95.5). The page sits at L\* 92.0 and the sidebar at L\* 89.5, so the whole interface stays below the glare threshold of a white paper background (L\* 100).
+- **Low saturation.** Every surface is a grey-green in the 5–23 % saturation band. Saturated areas force the eye to re-adapt when it moves between surfaces, and they leave coloured after-images; a near-neutral field does not.
+- **Short steps between surfaces.** Sidebar 89.5 → code 90.4 → page 92.0 → content 94.5 → input 95.5. Adjacent surfaces differ by 1.5–4 L\*: enough to read the structure, shallow enough that scanning the window does not feel like walking over bright plates.
+- **One continuous canvas.** The page colour runs behind the composer and around the sidebar, instead of stacking a bright card on a darker field.
+- **Comfortable body text, not thin grey.** Primary text is `#313733` at 9.94:1 on the page. On a dimmer canvas the eye needs more weight, so the text is darkened rather than lightened; secondary text stays at 5.16:1 on the page and never drops below 4.5:1 on any surface.
+- **A button that does not glare.** The filled button label is `#F4F7F1`, not pure white — a 255/255/255 label on a mid accent turns the button into a small light source in an otherwise matt field.
+- **Code that is darker than the page.** The code surface `#E1E5DD` is the darkest light surface, so a code block reads as a recessed panel, and the syntax colours are darkened until every token clears 4.5:1 on it.
+
 ## What it does
 
 - Registers a token override through the client `theme` service (`ctx.theme.overrideTokens`) for both color schemes at once.
@@ -95,40 +110,33 @@ The plugin adds no settings page of its own — switching, following the system 
 
 ## Contrast
 
-Normal text is measured against the surface it actually renders on. Every pair below clears WCAG 2.2 AA (4.5:1) except the two marked rows, which the palette cannot fix without deviating from the requested HEX values — see *Known shortfall*.
+Normal text is measured against the surface it actually renders on. Every pair below clears WCAG 2.2 AA (4.5:1); the lowest normal-text pair in the light palette is 4.54:1.
 
 | Pair | Comfort Light | Deep Forest |
 |---|---|---|
-| Primary text on page background | 9.99:1 | 12.11:1 |
-| Primary text on content background | 10.63:1 | 10.52:1 |
-| Primary text on selected background | 9.02:1 | 6.88:1 |
-| Secondary text on content background | 5.04:1 | 5.95:1 |
-| Secondary text on sidebar | **4.43:1** | 5.95:1 |
-| Secondary text on hover wash | **4.44:1** | 5.38:1 |
-| Secondary text on code background | 4.54:1 | 7.29:1 |
-| Primary accent on content background | 5.21:1 | 5.98:1 |
-| Warning accent on content background | 5.66:1 | 6.29:1 |
-| Button label on a filled accent button | 5.70:1 | 6.89:1 |
-| Success on content background | 4.81:1 | 5.98:1 |
-| Error on content background | 5.38:1 | 5.16:1 |
-| Border against content background | 1.32:1 | 1.59:1 |
+| Primary text on page background | 9.94:1 | 12.11:1 |
+| Primary text on content background | 10.60:1 | 10.52:1 |
+| Primary text on selected background | 8.83:1 | 6.88:1 |
+| Secondary text on content background | 5.50:1 | 5.95:1 |
+| Secondary text on sidebar | 4.82:1 | 5.95:1 |
+| Secondary text on hover wash | 4.54:1 | 5.38:1 |
+| Secondary text on code background | 4.95:1 | 7.29:1 |
+| Primary accent on content background | 5.49:1 | 5.98:1 |
+| Warning accent on content background | 6.11:1 | 6.29:1 |
+| Button label on a filled accent button | 5.83:1 | 6.89:1 |
+| Success on content background | 5.59:1 | 5.98:1 |
+| Error on content background | 5.84:1 | 5.16:1 |
+| Border against content background | 1.38:1 | 1.59:1 |
 
-Code syntax, measured on the code background it renders on (`#E7EAE5` light, `#1B231F` dark): keyword 4.66:1 / 7.67:1, string 5.64:1 / 8.76:1, number 5.16:1 / 7.71:1, function 4.51:1 / 7.64:1, comment 5.16:1 / 5.04:1, variable 9.59:1 / 12.89:1, type 5.45:1 / 8.83:1.
+State tints are checked the same way, with the state colour drawn on its own tint: success 5.19:1, error 5.18:1, warning 5.62:1, info 5.06:1.
 
-The border ratio is not a text pair; borders are decorative separators here, and the harness also distinguishes surfaces by fill, not only by outline.
+Code syntax, measured on the code background it renders on (`#E1E5DD` light, `#1B231F` dark): keyword 5.07:1 / 7.67:1, string 5.85:1 / 8.76:1, number 5.54:1 / 7.71:1, function 4.97:1 / 7.64:1, comment 5.45:1 / 5.04:1, variable 9.54:1 / 12.89:1, type 5.59:1 / 8.83:1, punctuation 4.95:1 / 7.29:1.
 
-### Known shortfall
-
-`#626B64` secondary text on the `#E5E7E2` sidebar reaches only 4.43:1, and on the `#E3E8E1` hover wash 4.44:1 — both just under 4.5:1. These are the only normal-text pairs in the light palette below AA. Two non-destructive options exist, and both change a requested HEX:
-
-- darken the secondary text to `#5E675F` (4.71:1 on the sidebar, 4.72:1 on the hover wash), or
-- lighten the sidebar to `#E8EAE5` (4.55:1, brand on sidebar then 4.71:1).
-
-Neither is applied, because the palette is delivered exactly as specified.
+The border ratio is not a text pair; borders are decorative separators here, and the harness also distinguishes surfaces by fill, not only by outline. No important text is dimmed with `opacity`; the only opacity-reduced control is the send button while the composer is empty, which is the harness's own disabled style.
 
 ### Code size
 
-The spec this palette was built for suggests 14–15px code at 1.5–1.7 line-height. Font size is not a token: the harness derives it from **Settings → General → 字号大小** (`--dsh-code-font-size` on `document.body`, 11px at the default content size of 14px), and line-height follows the block (`19px`, ratio 1.73). A theme can only override colours without fighting the user's own size setting, so the code size is left to that setting and the ratio is reported here instead of being forced.
+Font size is not a token: the harness derives it from **Settings → General → 字号大小** (`--dsh-code-font-size` on `document.body`, 11px at the default content size of 14px), and line-height follows the block (`19px`, ratio 1.73). A theme can only override colours without fighting the user's own size setting, so the code size is left to that setting. Raising 字号大小 increases the code size with it.
 
 ## Requirements
 
